@@ -29,6 +29,7 @@
 | ノートブックの生成 | `uv run python -m tools.build_notebooks` |
 | ノートブックの起動 | リポジトリ直下で `npm run notebook:accounting` |
 | 変異確認 | `uv run python -m article_tools.mutate lib/chapterNN/xxx.py`（生き残りがあっても終了コードは 0。出力を読む） |
+| 記事の手順の再現 | `uv run python -m tools.replay_article ../../../docs/article/{連載}/0[2-6]-*.md`（CI には未登録。第 1 章は目印がない） |
 | サイトのビルド | リポジトリ直下で `npm run docs:build`。Docker が停止していても成功で終わるので、`site/` の出力で確かめる |
 
 ## 章を足すときに触るファイル
@@ -42,7 +43,8 @@
 ## 規約
 
 - 記事は、テンプレート（作業用の場所）に `{{lib/...}}` の形で原文を差し込んで生成する。直接直してもよいが、検査は必ず通す
-- 記事の手順は、記事のコードブロックだけを `practice/` に書いて、各段階の出力を再現して確かめる
+- 記事の手順は、記事のコードブロックだけを `practice/` に書いて、各段階の出力を再現して確かめる。第 2 章以降は、記事に `<!-- replay: ... -->` の目印を書く（`tools/replay_article.py`）
+- 金額の割り算がある関数は、割り切れない値と 0・1 の境界のテストを最初から入れる（割り切れる例だけでは `//` と `/` の違いが見えない）
 - 「予想する」に答えを書かない。**図とキャプションでも答えを見せない**（予想の問いと違う数値で図を作る）
 - 図の中の文字は英語（ASCII）にする。日本語フォントのない環境で文字化けするため（`test/tools/test_figure_text.py`）
 - スライダーは手で書かず、`tools/notebooks/chNN.py` に `Interaction` として登録する。ノートブックは手で編集しない
@@ -52,5 +54,6 @@
 - 特定の資格試験を前提にした表現を、記事とノートブックに入れない
 - 手元の参照資料（`docs/article/財務・会計*.md`）は、Git にもサイトにも載せず、記事からリンクしない
 - 制度（会計基準・法令・税制）の記述は一次情報で確認し、確認日を記事に書き、出典を outline の「判断の記録」に残す。法令は e-Gov の API（`https://laws.e-gov.go.jp/api/1/articles;lawId=...;article=...`）で条文を取得できる
+- 作業ブランチとプルリクエストは作らず、`main` に直接コミットする（2026-12-01 の指示）。`main` への push はサイトのデプロイが動くので、指示がなければ確認する
 - コミット: Conventional Commits（日本語）。`feat(accounting-programming)`・`docs(article)`・`ci(python)` を分ける
 - CI: `.github/workflows/python-ci.yml`（連載の matrix と `article-tools`）、`article-docs.yml`。連載を足すときは `paths` と matrix に足す

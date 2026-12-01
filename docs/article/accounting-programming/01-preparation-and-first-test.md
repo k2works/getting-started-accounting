@@ -543,4 +543,4 @@ uv run jupyter lab --notebook-dir notebooks
 - テストを先に書いて失敗を確かめ、最小の実装で通し、整える手順（Red → Green → Refactor）を体験した
 - 境界の値（1 円のずれ、同じ額）は、テストで決める
 
-次の章では、型と変数を学び、損益計算書の 5 つの利益を計算します（準備中です）。
+[第 2 章](02-data-types-and-variables.md) では、型と変数を学び、損益計算書の利益を計算します。

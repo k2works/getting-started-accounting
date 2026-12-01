@@ -95,6 +95,11 @@ nav:
           - 概要: article/accounting-programming/index.md
           - この記事の読み方: article/accounting-programming/how-to-read.md
           - 第 1 章 準備とはじめてのテスト: article/accounting-programming/01-preparation-and-first-test.md
+          - 第 2 章 型と変数、損益計算書の利益: article/accounting-programming/02-data-types-and-variables.md
+          - 第 3 章 リストと辞書、仕訳と試算表: article/accounting-programming/03-containers-and-journal.md
+          - 第 4 章 関数と決算整理: article/accounting-programming/04-functions-and-adjustments.md
+          - 第 5 章 制御フローと棚卸資産: article/accounting-programming/05-control-flow-and-inventory.md
+          - 第 6 章 モジュールと例外、財務諸表を作る一巡: article/accounting-programming/06-modules-and-statements.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md
