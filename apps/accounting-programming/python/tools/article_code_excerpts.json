@@ -1,0 +1,8 @@
+{
+  "01-preparation-and-first-test.md": [
+    "def net_assets(assets: int, liabilities: int) -> int:\n    return assets - liabilities",
+    "def net_assets(assets: int, liabilities: int) -> int:\n    if assets < 0 or liabilities < 0:\n        raise ValueError(\"資産と負債は 0 円以上でなければならない\")\n    return assets - liabilities",
+    "def is_balanced(assets: int, liabilities: int, equity: int) -> bool:\n    return net_assets(assets, liabilities) == equity",
+    "def is_insolvent(assets: int, liabilities: int) -> bool:\n    return net_assets(assets, liabilities) < 0"
+  ]
+}
