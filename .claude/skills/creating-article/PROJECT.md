@@ -56,7 +56,7 @@
 - 画面の確認は、ノートブックを `practice/` の下に複製して開く（原本に実行結果が保存されないようにする）
 - 特定の資格試験を前提にした表現を、記事とノートブックに入れない
 - 手元の参照資料（`docs/article/財務・会計*.md`）は、Git にもサイトにも載せず、記事からリンクしない
-- 制度（会計基準・法令・税制）の記述は一次情報で確認し、確認日を記事に書き、出典を outline の「判断の記録」に残す。法令は e-Gov の API（`https://laws.e-gov.go.jp/api/1/articles;lawId=...;article=...`）で条文を取得できる
+- 制度（会計基準・法令・税制）の記述は一次情報で確認し、確認日を記事に書き、出典を outline の「判断の記録」に残す。法令は e-Gov の API（`https://laws.e-gov.go.jp/api/1/articles;lawId=...;article=...`）で条文を取得できる。会計基準の公開 PDF が本文を表示できないときは、macOS の PDFKit（`swift`）で本文を取り出せる
 - 作業ブランチとプルリクエストは作らず、`main` に直接コミットする（2026-12-01 の指示）。`main` への push はサイトのデプロイが動くので、指示がなければ確認する
 - コミット: Conventional Commits（日本語）。`feat(accounting-programming)`・`docs(article)`・`ci(python)` を分ける
 - CI: `.github/workflows/python-ci.yml`（連載の matrix と `article-tools`）、`article-docs.yml`。連載を足すときは `paths` と matrix に足す

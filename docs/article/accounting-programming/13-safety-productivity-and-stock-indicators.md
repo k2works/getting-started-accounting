@@ -447,4 +447,4 @@ print(round(stocks["price_earnings_ratio"] * roe, 4))
 - 安全性・生産性・株価の指標を、定義を明らかにして計算した
 - 労働生産性の分解と、PBR = PER × ROE を、テストで確かめた
 
-第 4 部では、原価・税務・結合の会計を学びます（第 14 章は準備中です）。
+第 4 部の [第 14 章](14-groupby-and-cost-accounting.md) からは、原価・税務・結合の会計を学びます。
