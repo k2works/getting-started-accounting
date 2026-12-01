@@ -31,10 +31,11 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-01T00:00:00Z }
 | `lib/chapterNN/` | 各章の完成した実装（答え合わせ用） |
 | `test/chapterNN/` | 各章の完成したテスト（答え合わせ用） |
 | `notebooks/` | 数字を動かして試す Jupyter Notebook |
+| `data/` | 第 11 章以降で使う、架空の会社の財務データ |
 
 ## 章構成
 
-全 20 章の予定です。今は第 10 章まで公開しています。リンクのない章は準備中です。
+全 20 章の予定です。今は第 3 部（第 13 章）まで公開しています。リンクのない章は準備中です。
 
 ### 第 1 部: Python の基礎と簿記・財務諸表
 
@@ -60,9 +61,9 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-01T00:00:00Z }
 | :--- | :--- | :--- |
 | [第 9 章](09-numpy-and-present-value.md) | 現在価値と投資の評価 | NumPy |
 | [第 10 章](10-scipy-and-investment-appraisal.md) | 内部収益率とそのほかの評価方法 | SciPy |
-| 第 11 章 | キャッシュ・フロー計算書 | pandas |
-| 第 12 章 | 収益性と成長性の分析 | pandas の図 |
-| 第 13 章 | 安全性・生産性・株価の指標 | 復習 |
+| [第 11 章](11-pandas-and-cash-flow.md) | キャッシュ・フロー計算書 | pandas |
+| [第 12 章](12-profitability-and-growth.md) | 収益性と成長性の分析 | pandas の図 |
+| [第 13 章](13-safety-productivity-and-stock-indicators.md) | 安全性・生産性・株価の指標 | 復習 |
 
 ### 第 4 部: 原価・税務・結合の会計
 
