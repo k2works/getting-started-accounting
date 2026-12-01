@@ -4,7 +4,7 @@
 （test/sliders/）が、登録した全仕様の描画の関数を、直接呼んで確かめる。
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 from matplotlib.figure import Figure
@@ -22,6 +22,20 @@ class IntRange:
     step: int
     label: str
 
+    builder = "int_slider"
+
+
+@dataclass(frozen=True)
+class FloatRange:
+    """小数（比率など）のスライダー 1 本の範囲。"""
+
+    minimum: float
+    maximum: float
+    step: float
+    label: str
+
+    builder = "float_slider"
+
 
 @dataclass(frozen=True)
 class Interaction:
@@ -32,13 +46,13 @@ class Interaction:
     """
 
     render: Callable[..., Figure]
-    ranges: dict[str, IntRange]
+    ranges: Mapping[str, IntRange | FloatRange]
 
     def source(self) -> str:
         """スライダーを表示するセルのコード。"""
         name = self.render.__name__
         sliders = "".join(
-            f"    {argument}=int_slider(\n"
+            f"    {argument}={r.builder}(\n"
             f"        {argument},\n"
             f"        minimum={r.minimum:_},\n"
             f"        maximum={r.maximum:_},\n"
@@ -47,10 +61,11 @@ class Interaction:
             f"    ),\n"
             for argument, r in self.ranges.items()
         )
+        builders = ", ".join(sorted({r.builder for r in self.ranges.values()}))
         return (
             "from ipywidgets import interact\n\n"
             f"from {self.render.__module__} import {name}\n"
-            "from lib.sliders import int_slider\n\n"
+            f"from lib.sliders import {builders}\n\n"
             f"_ = interact(\n    {name},\n{sliders})"
         )
 

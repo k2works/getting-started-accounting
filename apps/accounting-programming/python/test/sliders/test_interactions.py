@@ -18,7 +18,7 @@ from matplotlib.figure import Figure
 from matplotlib.patches import Rectangle
 
 from tools.build_notebooks import NOTEBOOKS, NOTEBOOKS_DIR
-from tools.sliders import Interaction
+from tools.sliders import Interaction, IntRange
 
 # 端と中央の値の組合せの数の上限（超えるときは、仕様を分けるなどの見直しをする）
 MAX_COMBINATIONS = 243
@@ -57,11 +57,14 @@ def test_初期値はParametersにあり範囲と刻みに合う(
     parameters = _parameters(name)
     for argument, spec in interaction.ranges.items():
         value = parameters[argument]
-        assert isinstance(value, int)
+        expected_type = int if isinstance(spec, IntRange) else float
+        assert type(value) is expected_type, argument
         assert spec.minimum < spec.maximum
         assert spec.minimum <= value <= spec.maximum
-        assert (value - spec.minimum) % spec.step == 0
-        assert (spec.maximum - spec.minimum) % spec.step == 0
+        # 初期値と最大値が、最小値から刻みの整数倍にある（小数は誤差を許す）
+        for point in (value, spec.maximum):
+            steps = (point - spec.minimum) / spec.step
+            assert math.isclose(steps, round(steps), abs_tol=1e-9), argument
 
 
 @pytest.mark.parametrize(("name", "interaction"), CASES)
@@ -70,7 +73,7 @@ def test_端と初期値のすべての組合せで図が描ける(
 ) -> None:
     parameters = _parameters(name)
     candidates = [
-        sorted({spec.minimum, spec.maximum, cast(int, parameters[argument])})
+        sorted({spec.minimum, spec.maximum, cast(float, parameters[argument])})
         for argument, spec in interaction.ranges.items()
     ]
     assert math.prod(len(c) for c in candidates) <= MAX_COMBINATIONS
