@@ -102,6 +102,8 @@ nav:
           - 第 6 章 モジュールと例外、財務諸表を作る一巡: article/accounting-programming/06-modules-and-statements.md
           - 第 7 章 図の描き方と損益分岐点: article/accounting-programming/07-plotting-and-break-even.md
           - 第 8 章 乱数と、投資のリターンとリスク: article/accounting-programming/08-random-and-risk.md
+          - 第 9 章 NumPy と現在価値: article/accounting-programming/09-numpy-and-present-value.md
+          - 第 10 章 SciPy と投資の評価: article/accounting-programming/10-scipy-and-investment-appraisal.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md

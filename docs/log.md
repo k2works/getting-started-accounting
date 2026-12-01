@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-01
+* **Creation**: 「会計・ファイナンスのためのプログラミング入門」に [第 9 章](/article/accounting-programming/09-numpy-and-present-value.md) と [第 10 章](/article/accounting-programming/10-scipy-and-investment-appraisal.md) を追加（claude-code/claude-sonnet-5-5）
 * **Creation**: 「会計・ファイナンスのためのプログラミング入門」の第 2 部を追加。[第 7 章](/article/accounting-programming/07-plotting-and-break-even.md)、[第 8 章](/article/accounting-programming/08-random-and-risk.md)（claude-code/claude-sonnet-5-5）
 * **Creation**: 「会計・ファイナンスのためのプログラミング入門」の第 1 部を追加。[第 2 章](/article/accounting-programming/02-data-types-and-variables.md)、[第 3 章](/article/accounting-programming/03-containers-and-journal.md)、[第 4 章](/article/accounting-programming/04-functions-and-adjustments.md)、[第 5 章](/article/accounting-programming/05-control-flow-and-inventory.md)、[第 6 章](/article/accounting-programming/06-modules-and-statements.md)（claude-code/claude-sonnet-5-5）
 * **Creation**: 連載 [会計・ファイナンスのためのプログラミング入門](/article/accounting-programming/index.md) を新規作成。[この記事の読み方](/article/accounting-programming/how-to-read.md) と [第 1 章 準備とはじめてのテスト](/article/accounting-programming/01-preparation-and-first-test.md) を追加し、[記事索引](/article/index.md) の方針文を、このリポジトリの記事と外部リンクの 2 区分に変更。MkDocs のナビゲーションに登録し、`pymdownx.details` を有効化（claude-code/claude-sonnet-5-5）
