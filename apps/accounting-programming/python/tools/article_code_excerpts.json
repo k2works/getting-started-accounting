@@ -4,5 +4,11 @@
     "def net_assets(assets: int, liabilities: int) -> int:\n    if assets < 0 or liabilities < 0:\n        raise ValueError(\"資産と負債は 0 円以上でなければならない\")\n    return assets - liabilities",
     "def is_balanced(assets: int, liabilities: int, equity: int) -> bool:\n    return net_assets(assets, liabilities) == equity",
     "def is_insolvent(assets: int, liabilities: int) -> bool:\n    return net_assets(assets, liabilities) < 0"
+  ],
+  "03-containers-and-journal.md": [
+    "def post_entries(entries: list[Entry]) -> dict[str, int]:\n    balances: dict[str, int] = {}\n    for debit, credit, amount in entries:\n        balances[debit] = balances.get(debit, 0) + amount\n        balances[credit] = balances.get(credit, 0) - amount\n    return balances"
+  ],
+  "06-modules-and-statements.md": [
+    "def period(dividend: int) -> list[JournalEntry]:\n    rows = [\n        (\"現金\", \"借入金\", 500_000),\n        (\"備品\", \"現金\", 400_000),\n        (\"仕入\", \"買掛金\", 600_000),\n        (\"売掛金\", \"売上\", 900_000),\n        (\"現金\", \"売掛金\", 500_000),\n        (\"給料\", \"現金\", 150_000),\n        (\"支払利息\", \"現金\", 10_000),\n        (\"現金\", \"資本金\", 200_000),\n        (\"繰越利益剰余金\", \"現金\", dividend),\n        (\"繰越商品\", \"仕入\", 100_000),\n        (\"減価償却費\", \"減価償却累計額\", 80_000),\n        (\"貸倒引当金繰入\", \"貸倒引当金\", 8_000),\n    ]\n    return [JournalEntry(*row) for row in rows]\n\n\nfor dividend in (30_000, 50_000):\n    s = build_statements(opening, period(dividend))\n    print(f\"配当 {dividend:,}: 利益 {s.profit:,}、期末の純資産 {s.net_assets:,}\")\n    print(f\"  資産 {s.assets:,} = 負債 {s.liabilities:,} + 純資産 {s.net_assets:,}\")"
   ]
 }

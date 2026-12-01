@@ -12,6 +12,7 @@ from typing import cast
 
 import matplotlib.pyplot as plt
 import nbformat
+import numpy as np
 import pytest
 from matplotlib.figure import Figure
 from matplotlib.patches import Rectangle
@@ -82,8 +83,15 @@ def test_端と初期値のすべての組合せで図が描ける(
             for patch in ax.patches
             if isinstance(patch, Rectangle)
         ]
+        values = [
+            float(value)
+            for ax in figure.axes
+            for line in ax.lines
+            for value in np.asarray(line.get_ydata())
+        ]
         assert figure.axes, combination
-        assert all(math.isfinite(h) for h in heights), combination
+        assert heights or values, combination
+        assert all(math.isfinite(h) for h in [*heights, *values]), combination
         figure.canvas.draw()
         plt.close(figure)
 

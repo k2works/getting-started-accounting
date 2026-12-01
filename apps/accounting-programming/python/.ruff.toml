@@ -24,6 +24,8 @@ indent-style = "space"
 
 [lint.per-file-ignores]
 "test/**/*.py" = ["E501"]
+# ノートブックに表示する日本語の説明文は、折り返さない
+"tools/notebooks/*.py" = ["E501"]
 
 [lint.mccabe]
 max-complexity = 7
