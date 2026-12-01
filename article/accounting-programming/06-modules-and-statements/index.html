@@ -1,0 +1,5191 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="仕訳をデータクラスにして、これまでの章の関数を組み合わせ、損益計算書・貸借対照表・株主資本等変動計算書の金額を作る。">
+      
+      
+        <meta name="author" content="Project Team">
+      
+      
+      
+        <link rel="prev" href="../05-control-flow-and-inventory/">
+      
+      
+        <link rel="next" href="../../../reference/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第 6 章: モジュールと例外、財務諸表を作る一巡 - 会計入門</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/css/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="会計入門" class="md-header__button md-logo" aria-label="会計入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            会計入門
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 6 章: モジュールと例外、財務諸表を作る一巡
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/k2works/getting-started-accounting" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-accounting
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../strategy/" class="md-tabs__link">
+          
+  
+  
+  戦略
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../requirements/" class="md-tabs__link">
+          
+  
+  
+  要件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../design/" class="md-tabs__link">
+          
+  
+  
+  設計
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../development/" class="md-tabs__link">
+          
+  
+  
+  開発
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../operation/" class="md-tabs__link">
+          
+  
+  
+  運用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../review/" class="md-tabs__link">
+          
+  
+  
+  レビュー
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../adr/" class="md-tabs__link">
+          
+  
+  
+  ADR
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+  ジャーナル
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  記事
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  リファレンス
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../template/" class="md-tabs__link">
+          
+  
+  
+  テンプレート
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="会計入門" class="md-nav__button md-logo" aria-label="会計入門" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    会計入門
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/k2works/getting-started-accounting" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    getting-started-accounting
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    戦略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    戦略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    要件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    設計
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    開発
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    運用
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../operation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レビュー
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    レビュー
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ジャーナル
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ジャーナル
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    記事
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    記事
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_2" id="__nav_10_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    会計・ファイナンスのためのプログラミング入門
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    会計・ファイナンスのためのプログラミング入門
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-read/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    この記事の読み方
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-preparation-and-first-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 準備とはじめてのテスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-data-types-and-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 型と変数、損益計算書の利益
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-containers-and-journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 リストと辞書、仕訳と試算表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-functions-and-adjustments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 関数と決算整理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-control-flow-and-inventory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 制御フローと棚卸資産
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 モジュールと例外、財務諸表を作る一巡
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 モジュールと例外、財務諸表を作る一巡
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 この章の地図
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 予想する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 一巡と財務諸表の考え方
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 一巡と財務諸表の考え方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        簿記の一巡
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 つの表のつながり
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        企業会計原則の一般原則
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 プログラミング
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4 プログラミング">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        モジュール、データクラス、例外
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#red-green" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Red と Green: 仕訳のデータクラス
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        財務諸表を作る
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refactor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        予想の答え合わせ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ノートブックで試す
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 規則で言うと
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 練習問題
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6 練習問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        到達チェック
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 振り返り
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 まとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リファレンス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    リファレンス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%88%E3%81%84%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E3%81%A8%E3%81%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    よいソフトウェアとは
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AD%E3%82%B8%E3%82%AB%E3%83%AB%E3%82%B7%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ロジカルシンキング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A1%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%A2%E3%83%87%E3%83%AB%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89_%E6%B1%8E%E7%94%A8%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    メンタルモデル構築ガイド（汎用版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/AI-DLC%E7%94%A8%E8%AA%9E%E9%9B%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-DLC 用語集
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E6%A7%8B%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドキュメント構成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/LivingDocumentation%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Living Documentation 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%8E%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%82%AD%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダイナミックキュレーション導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%AC%E3%82%A4%E3%83%89%E3%83%84%E3%82%A2%E3%83%BC%E3%83%BB%E3%82%B5%E3%82%A4%E3%83%88%E3%82%B7%E3%83%BC%E3%82%A4%E3%83%B3%E3%82%B0%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ガイドツアー・サイトシーイング導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/OKF%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89_V0.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OKF 導入ガイド（Open Knowledge Format v0.2）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%B5%8C%E5%96%B6%E6%88%A6%E7%95%A5%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    経営戦略分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ分析ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ユースケース作成ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アーキテクチャ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    データモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ドメインモデル設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/UI%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UI 設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%86%E3%82%B9%E3%83%88%E6%88%A6%E7%95%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テスト戦略ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%9D%9E%E6%A9%9F%E8%83%BD%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    非機能要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用要件定義ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A4%E3%83%B3%E3%83%95%E3%83%A9%E8%A8%AD%E8%A8%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インフラ設計ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コーディングとテストガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/BDD%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BDD 導入ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    エクストリームプログラミング
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリースガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB%E3%82%AC%E3%82%A4%E3%83%89_AI-DLC%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース・イテレーション計画ガイド（AI-DLC 版）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E7%92%B0%E5%A2%83%E5%A4%89%E6%95%B0%E7%AE%A1%E7%90%86%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境変数管理ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E8%A8%80%E8%AA%9E%E5%88%A5%E9%96%8B%E7%99%BA%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    言語別開発ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Kotlin%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Kotlin 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Rust%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Rust 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_Scala%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（Scala 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%96%A2%E6%95%B0%E5%9E%8B%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%82%AC%E3%82%A4%E3%83%89_TypeScript%E7%B7%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    関数型プログラミングガイド（TypeScript 編）
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Java%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%A2%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java アプリケーションデモ環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--draft"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/TypeScript%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript アプリケーション環境構築ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E7%94%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%BD%9C%E6%88%90%E3%82%AC%E3%82%A4%E3%83%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運用スクリプト作成ガイド
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP アプリケーション開発フロー
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/CodexCLIMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%A8%AD%E5%AE%9A%E6%89%8B%E9%A0%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codex CLI MCP サーバー設定手順
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/SonarQube%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SonarQube ローカル環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/Vim%E6%93%8D%E4%BD%9C%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 操作マニュアル
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E4%BC%81%E6%A5%AD%E7%B5%8C%E5%96%B6%E8%AB%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業経営論
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/%E9%81%8B%E5%96%B6%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    運営管理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    テンプレート
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    テンプレート
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%81%BE%E3%81%9A%E3%81%93%E3%82%8C%E3%82%92%E8%AA%AD%E3%82%82%E3%81%86%E3%83%AA%E3%82%B9%E3%83%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まずこれを読もうリスト
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ビジネスアーキテクチャ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A6%81%E4%BB%B6%E5%AE%9A%E7%BE%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    要件定義
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E5%AE%8C%E5%85%A8%E5%BD%A2%E5%BC%8F%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    完全形式のユースケース
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E8%A8%AD%E8%A8%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設計
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/ADR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%97%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%87%E3%83%83%E3%82%AD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インセプションデッキ
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A4%E3%83%86%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イテレーション完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E8%A8%88%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース計画
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    リリース完了報告書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アプリケーション開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    開発環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%B3%E3%82%B0%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS ステージング環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/AWS%E3%83%97%E3%83%AD%E3%83%80%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E6%89%8B%E9%A0%86%E6%9B%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS プロダクション環境セットアップ手順書
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BC%81%E6%A5%AD%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    企業分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/%E4%BA%8B%E4%BE%8B%E5%88%86%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事例分析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../template/README.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    README
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="6">第 6 章: モジュールと例外、財務諸表を作る一巡<a class="headerlink" href="#6" title="Permanent link">&para;</a></h1>
+<h2 id="61">6.1 この章の地図<a class="headerlink" href="#61" title="Permanent link">&para;</a></h2>
+<p>第 1 部の締めくくりです。仕訳を入力すると、財務諸表の金額が出てくるようにします。前の章で作った関数は、書き直さずに読み込んで使います。</p>
+<pre class="mermaid"><code>flowchart LR
+  A["期首の仕訳"] --&gt; C["残高に集計&lt;br/&gt;第 3 章 post_entries"]
+  B["期中と決算整理の仕訳"] --&gt; C
+  C --&gt; D["損益計算書&lt;br/&gt;第 2 章の利益の関数"]
+  C --&gt; E["株主資本等変動計算書"]
+  C --&gt; F["貸借対照表&lt;br/&gt;第 1 章の等式"]
+  D --&gt; E --&gt; F</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">会計の題材</td>
+<td style="text-align: left;">簿記の一巡、決算整理、財務諸表のつながり、企業会計原則の一般原則</td>
+</tr>
+<tr>
+<td style="text-align: left;">新しく使う Python</td>
+<td style="text-align: left;">モジュールの読み込み、例外クラス、データクラス（<code>dataclass</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">ファイル</td>
+<td style="text-align: left;"><code>lib/chapter06/statements.py</code>、<code>test/chapter06/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">前提</td>
+<td style="text-align: left;"><a href="../01-preparation-and-first-test/">第 1 章</a> 〜 <a href="../05-control-flow-and-inventory/">第 5 章</a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">会計の言葉</th>
+<th style="text-align: left;">コードの名前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">仕訳 1 件</td>
+<td style="text-align: left;"><code>JournalEntry</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">勘定の種類（資産・負債・純資産・収益・費用）</td>
+<td style="text-align: left;"><code>ACCOUNT_TYPES</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">財務諸表の主な金額</td>
+<td style="text-align: left;"><code>FinancialStatements</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">一巡の手続き</td>
+<td style="text-align: left;"><code>build_statements</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="62">6.2 予想する<a class="headerlink" href="#62" title="Permanent link">&para;</a></h2>
+<p>期首に、現金 1,000,000 円の出資だけがある会社です（税金は考えません）。1 年間の取引と決算整理は、次のとおりです。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">借方</th>
+<th style="text-align: left;">貸方</th>
+<th style="text-align: right;">金額（円）</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">現金</td>
+<td style="text-align: left;">借入金</td>
+<td style="text-align: right;">500,000</td>
+<td style="text-align: left;">借入れ</td>
+</tr>
+<tr>
+<td style="text-align: left;">備品</td>
+<td style="text-align: left;">現金</td>
+<td style="text-align: right;">400,000</td>
+<td style="text-align: left;">備品を買う</td>
+</tr>
+<tr>
+<td style="text-align: left;">仕入</td>
+<td style="text-align: left;">買掛金</td>
+<td style="text-align: right;">600,000</td>
+<td style="text-align: left;">掛けで仕入れる</td>
+</tr>
+<tr>
+<td style="text-align: left;">売掛金</td>
+<td style="text-align: left;">売上</td>
+<td style="text-align: right;">900,000</td>
+<td style="text-align: left;">掛けで売る</td>
+</tr>
+<tr>
+<td style="text-align: left;">現金</td>
+<td style="text-align: left;">売掛金</td>
+<td style="text-align: right;">500,000</td>
+<td style="text-align: left;">回収</td>
+</tr>
+<tr>
+<td style="text-align: left;">給料</td>
+<td style="text-align: left;">現金</td>
+<td style="text-align: right;">150,000</td>
+<td style="text-align: left;">給料の支払い</td>
+</tr>
+<tr>
+<td style="text-align: left;">支払利息</td>
+<td style="text-align: left;">現金</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: left;">利息の支払い</td>
+</tr>
+<tr>
+<td style="text-align: left;">現金</td>
+<td style="text-align: left;">資本金</td>
+<td style="text-align: right;">200,000</td>
+<td style="text-align: left;">追加の出資</td>
+</tr>
+<tr>
+<td style="text-align: left;">繰越利益剰余金</td>
+<td style="text-align: left;">現金</td>
+<td style="text-align: right;">30,000</td>
+<td style="text-align: left;">配当（準備金の積立は省く）</td>
+</tr>
+<tr>
+<td style="text-align: left;">繰越商品</td>
+<td style="text-align: left;">仕入</td>
+<td style="text-align: right;">100,000</td>
+<td style="text-align: left;">決算整理: 期末に残った商品</td>
+</tr>
+<tr>
+<td style="text-align: left;">減価償却費</td>
+<td style="text-align: left;">減価償却累計額</td>
+<td style="text-align: right;">80,000</td>
+<td style="text-align: left;">決算整理: 減価償却</td>
+</tr>
+<tr>
+<td style="text-align: left;">貸倒引当金繰入</td>
+<td style="text-align: left;">貸倒引当金</td>
+<td style="text-align: right;">8,000</td>
+<td style="text-align: left;">決算整理: 貸倒引当金</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>この 1 年の利益は、いくらですか</li>
+<li>期末の純資産は、いくらですか</li>
+<li>配当の 30,000 円を 50,000 円に変えると、利益はいくら変わりますか</li>
+</ol>
+<h2 id="63">6.3 一巡と財務諸表の考え方<a class="headerlink" href="#63" title="Permanent link">&para;</a></h2>
+<h3 id="_1">簿記の一巡<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>期中の取引を仕訳する</li>
+<li>勘定に転記して、決算整理前の試算表を作る</li>
+<li><strong>決算整理仕訳</strong>をする（商品、減価償却、引当金、経過勘定など）</li>
+<li>決算整理後の試算表から、財務諸表を作る</li>
+</ol>
+<p>期末に残った商品は、仕入から<strong>繰越商品</strong>に移します。こうすると、「仕入」勘定の残りが<strong>売上原価</strong>になります（期首の商品があるときは、先に繰越商品から仕入に移します）。</p>
+<p>預金の帳簿残高と銀行の残高が違うときは、<strong>銀行勘定調整表</strong>で原因を調べてから、必要な修正の仕訳をします。</p>
+<h3 id="3">3 つの表のつながり<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">表</th>
+<th style="text-align: left;">示すもの</th>
+<th style="text-align: left;">つながり</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">損益計算書</td>
+<td style="text-align: left;">期間の経営成績</td>
+<td style="text-align: left;">利益が、株主資本等変動計算書の増加になる</td>
+</tr>
+<tr>
+<td style="text-align: left;">株主資本等変動計算書</td>
+<td style="text-align: left;">期間の純資産の変動</td>
+<td style="text-align: left;">期首 + 出資 + 利益 − 配当 = 期末（この章の取引の場合）</td>
+</tr>
+<tr>
+<td style="text-align: left;">貸借対照表</td>
+<td style="text-align: left;">期末の財政状態</td>
+<td style="text-align: left;">期末の純資産が、株主資本等変動計算書の期末残高と一致する</td>
+</tr>
+</tbody>
+</table>
+<p>株式会社が毎年作る<strong>計算書類</strong>は、貸借対照表、損益計算書、株主資本等変動計算書、個別注記表です（会社法 第 435 条第 2 項、会社計算規則 第 59 条）。中小企業向けには、「中小企業の会計に関する指針」が公表されています。条文は 2026-12-01 に <a href="https://laws.e-gov.go.jp/">e-Gov 法令検索</a> で確認しました。</p>
+<h3 id="_2">企業会計原則の一般原則<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>企業会計原則は、実務の中で一般に公正妥当と認められた考え方をまとめた基準です。その一般原則は、次の 7 つです（要約は筆者によります。2026-12-01 に <a href="https://ja.wikibooks.org/wiki/%E4%BC%81%E6%A5%AD%E4%BC%9A%E8%A8%88%E5%8E%9F%E5%89%87">Wikibooks の掲載</a>で確認した二次の情報で、公的機関の原文は確認していません）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">原則</th>
+<th style="text-align: left;">要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">真実性の原則</td>
+<td style="text-align: left;">財政状態と経営成績について、真実な報告をする</td>
+</tr>
+<tr>
+<td style="text-align: left;">正規の簿記の原則</td>
+<td style="text-align: left;">すべての取引を、正しい帳簿に記録する</td>
+</tr>
+<tr>
+<td style="text-align: left;">資本取引・損益取引区分の原則</td>
+<td style="text-align: left;">出資などの取引と、損益の取引を混同しない</td>
+</tr>
+<tr>
+<td style="text-align: left;">明瞭性の原則</td>
+<td style="text-align: left;">利用者が判断を誤らないように、分かりやすく表示する</td>
+</tr>
+<tr>
+<td style="text-align: left;">継続性の原則</td>
+<td style="text-align: left;">一度選んだ処理の方法は、みだりに変えない</td>
+</tr>
+<tr>
+<td style="text-align: left;">保守主義の原則</td>
+<td style="text-align: left;">財政に不利な可能性があるときは、慎重に処理する</td>
+</tr>
+<tr>
+<td style="text-align: left;">単一性の原則</td>
+<td style="text-align: left;">目的が違う表を作っても、もとの記録は 1 つにする</td>
+</tr>
+</tbody>
+</table>
+<h2 id="64">6.4 プログラミング<a class="headerlink" href="#64" title="Permanent link">&para;</a></h2>
+<h3 id="_3">モジュール、データクラス、例外<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>1 つの <code>.py</code> ファイルは、1 つの<strong>モジュール</strong>です。<code>from lib.chapter03.journal import post_entries</code> は、第 3 章のモジュールから、関数を読み込みます。</p>
+<p><strong>データクラス</strong>は、名前の付いた値をまとめる型を、短く作る書き方です。</p>
+<div class="highlight"><pre><span></span><code>&gt;&gt;&gt; from dataclasses import dataclass
+&gt;&gt;&gt; @dataclass(frozen=True)
+... class Price:
+...     name: str
+...     yen: int
+...
+&gt;&gt;&gt; p = Price("りんご", 120)
+&gt;&gt;&gt; p.yen
+120
+&gt;&gt;&gt; p
+Price(name='りんご', yen=120)
+&gt;&gt;&gt; p == Price("りんご", 120)
+True
+</code></pre></div>
+<ul>
+<li><code>@dataclass</code> を付けると、作り方・表示・比較（<code>==</code>）が自動で用意されます</li>
+<li><code>frozen=True</code> は、作った後で値を書き換えられないようにします。記録した仕訳を、こっそり変えられません</li>
+<li><code>__post_init__</code> という名前の関数を書くと、値を作った直後に呼ばれます。<strong>おかしな値のものを、作らせない</strong>ために使います</li>
+</ul>
+<p><strong>例外クラス</strong>は、<code>class UnknownAccountError(ValueError):</code> のように、既にある例外を引き継いで作ります。呼び出し側は、この名前で原因を区別できます。<code>ValueError</code> としても受け取れます。</p>
+<h3 id="red-green">Red と Green: 仕訳のデータクラス<a class="headerlink" href="#red-green" title="Permanent link">&para;</a></h3>
+<p>この章では、前の章の完成形（<code>lib.chapter03</code> など）を読み込んで使います。<code>practice/chapter06/test_statements.py</code> を書きます。</p>
+<!-- replay: imports practice/chapter06/test_statements.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter06.statements</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">JournalEntry</span><span class="p">,</span>
+    <span class="n">UnknownAccountError</span><span class="p">,</span>
+    <span class="n">to_balances</span><span class="p">,</span>
+    <span class="n">total_by_type</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<!-- replay: add practice/chapter06/test_statements.py -->
+<div class="highlight"><pre><span></span><code><span class="n">OPENING</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">1_000_000</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">PERIOD</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"借入金"</span><span class="p">,</span> <span class="mi">500_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"備品"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">,</span> <span class="mi">400_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"仕入"</span><span class="p">,</span> <span class="s2">"買掛金"</span><span class="p">,</span> <span class="mi">600_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"売掛金"</span><span class="p">,</span> <span class="s2">"売上"</span><span class="p">,</span> <span class="mi">900_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"売掛金"</span><span class="p">,</span> <span class="mi">500_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"給料"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">,</span> <span class="mi">150_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"支払利息"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">200_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"繰越利益剰余金"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">,</span> <span class="mi">30_000</span><span class="p">),</span>
+    <span class="c1"># 決算整理: 期末の商品、減価償却、貸倒引当金</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"繰越商品"</span><span class="p">,</span> <span class="s2">"仕入"</span><span class="p">,</span> <span class="mi">100_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"減価償却費"</span><span class="p">,</span> <span class="s2">"減価償却累計額"</span><span class="p">,</span> <span class="mi">80_000</span><span class="p">),</span>
+    <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"貸倒引当金繰入"</span><span class="p">,</span> <span class="s2">"貸倒引当金"</span><span class="p">,</span> <span class="mi">8_000</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_仕訳は科目と金額を持つ</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">debit</span><span class="p">,</span> <span class="n">entry</span><span class="o">.</span><span class="n">credit</span><span class="p">,</span> <span class="n">entry</span><span class="o">.</span><span class="n">amount</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">((</span><span class="s2">"debit"</span><span class="p">,</span> <span class="s2">"credit"</span><span class="p">),</span> <span class="p">[(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"雑"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"雑"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">)])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_登録していない勘定科目は受け付けない</span><span class="p">(</span><span class="n">debit</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">credit</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">UnknownAccountError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"雑"</span><span class="p">):</span>
+        <span class="n">JournalEntry</span><span class="p">(</span><span class="n">debit</span><span class="p">,</span> <span class="n">credit</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_登録していない勘定科目のエラーはValueErrorでもある</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">UnknownAccountError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_おかしな金額の仕訳は作るときに断る</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"1 円以上"</span><span class="p">):</span>
+        <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_仕訳から残高を作る</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">to_balances</span><span class="p">(</span><span class="n">OPENING</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"現金"</span><span class="p">:</span> <span class="mi">1_000_000</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1_000_000</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_種類ごとの合計はふだん増える側をプラスにする</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">balances</span> <span class="o">=</span> <span class="n">to_balances</span><span class="p">(</span><span class="n">PERIOD</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">total_by_type</span><span class="p">(</span><span class="n">balances</span><span class="p">,</span> <span class="s2">"収益"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">900_000</span>
+    <span class="k">assert</span> <span class="n">total_by_type</span><span class="p">(</span><span class="n">balances</span><span class="p">,</span> <span class="s2">"負債"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1_100_000</span>
+</code></pre></div>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter06.statements'
+</code></pre></div>
+<p>勘定科目の種類を辞書にします。金額の確認は、第 3 章の <code>post_entries</code> に任せます（同じ条件を 2 回書きません）。<code>practice/chapter06/statements.py</code> です。</p>
+<!-- replay: set practice/chapter06/statements.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter02.income_statement</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">gross_profit</span><span class="p">,</span>
+    <span class="n">operating_profit</span><span class="p">,</span>
+    <span class="n">ordinary_profit</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter03.journal</span><span class="w"> </span><span class="kn">import</span> <span class="n">post_entries</span>
+
+<span class="c1"># この章で使う勘定科目と、その種類。減価償却累計額と貸倒引当金は、資産を減らす科目</span>
+<span class="n">ACCOUNT_TYPES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"現金"</span><span class="p">:</span> <span class="s2">"資産"</span><span class="p">,</span>
+    <span class="s2">"売掛金"</span><span class="p">:</span> <span class="s2">"資産"</span><span class="p">,</span>
+    <span class="s2">"繰越商品"</span><span class="p">:</span> <span class="s2">"資産"</span><span class="p">,</span>
+    <span class="s2">"備品"</span><span class="p">:</span> <span class="s2">"資産"</span><span class="p">,</span>
+    <span class="s2">"減価償却累計額"</span><span class="p">:</span> <span class="s2">"資産"</span><span class="p">,</span>
+    <span class="s2">"貸倒引当金"</span><span class="p">:</span> <span class="s2">"資産"</span><span class="p">,</span>
+    <span class="s2">"買掛金"</span><span class="p">:</span> <span class="s2">"負債"</span><span class="p">,</span>
+    <span class="s2">"借入金"</span><span class="p">:</span> <span class="s2">"負債"</span><span class="p">,</span>
+    <span class="s2">"資本金"</span><span class="p">:</span> <span class="s2">"純資産"</span><span class="p">,</span>
+    <span class="s2">"繰越利益剰余金"</span><span class="p">:</span> <span class="s2">"純資産"</span><span class="p">,</span>
+    <span class="s2">"売上"</span><span class="p">:</span> <span class="s2">"収益"</span><span class="p">,</span>
+    <span class="s2">"仕入"</span><span class="p">:</span> <span class="s2">"費用"</span><span class="p">,</span>
+    <span class="s2">"給料"</span><span class="p">:</span> <span class="s2">"費用"</span><span class="p">,</span>
+    <span class="s2">"減価償却費"</span><span class="p">:</span> <span class="s2">"費用"</span><span class="p">,</span>
+    <span class="s2">"貸倒引当金繰入"</span><span class="p">:</span> <span class="s2">"費用"</span><span class="p">,</span>
+    <span class="s2">"支払利息"</span><span class="p">:</span> <span class="s2">"費用"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="c1"># ふだん借方が増える種類</span>
+<span class="n">DEBIT_TYPES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"資産"</span><span class="p">,</span> <span class="s2">"費用"</span><span class="p">)</span>
+
+
+<span class="n">PROFIT_AND_LOSS_TYPES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"収益"</span><span class="p">,</span> <span class="s2">"費用"</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">UnknownAccountError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""登録していない勘定科目。"""</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">JournalEntry</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""仕訳 1 件。作るときに、勘定科目と金額を確かめる。"""</span>
+
+    <span class="n">debit</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">credit</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">amount</span><span class="p">:</span> <span class="nb">int</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">account</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">debit</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">credit</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">account</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ACCOUNT_TYPES</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">UnknownAccountError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"登録していない勘定科目: </span><span class="si">{</span><span class="n">account</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">post_entries</span><span class="p">([(</span><span class="bp">self</span><span class="o">.</span><span class="n">debit</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">credit</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">amount</span><span class="p">)])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">to_balances</span><span class="p">(</span><span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">JournalEntry</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""仕訳を勘定ごとに集計する（借方がプラス）。"""</span>
+    <span class="k">return</span> <span class="n">post_entries</span><span class="p">([(</span><span class="n">e</span><span class="o">.</span><span class="n">debit</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">credit</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">amount</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">total_by_type</span><span class="p">(</span><span class="n">balances</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">account_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""種類ごとの残高の合計を、ふだん増える側をプラスにして返す。"""</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+        <span class="n">value</span>
+        <span class="k">for</span> <span class="n">account</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">balances</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">ACCOUNT_TYPES</span><span class="p">[</span><span class="n">account</span><span class="p">]</span> <span class="o">==</span> <span class="n">account_type</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">total</span> <span class="k">if</span> <span class="n">account_type</span> <span class="ow">in</span> <span class="n">DEBIT_TYPES</span> <span class="k">else</span> <span class="o">-</span><span class="n">total</span>
+</code></pre></div>
+<ul>
+<li><code>減価償却累計額</code> と <code>貸倒引当金</code> は、種類を「資産」にします。貸方に残高がたまるので、資産の合計を<strong>減らします</strong></li>
+<li><code>total_by_type</code> は、負債・純資産・収益の符号を反対にして、どの種類もふだん増える側がプラスになるようにします</li>
+</ul>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>7 passed
+</code></pre></div>
+<h3 id="_4">財務諸表を作る<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>結果もデータクラスにまとめます。テストでは、期待する値をまとめて 1 回で比べます。</p>
+<!-- replay: imports practice/chapter06/test_statements.py -->
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrozenInstanceError</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter01.balance_sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_balanced</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter06.statements</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FinancialStatements</span><span class="p">,</span>
+    <span class="n">JournalEntry</span><span class="p">,</span>
+    <span class="n">UnknownAccountError</span><span class="p">,</span>
+    <span class="n">build_statements</span><span class="p">,</span>
+    <span class="n">to_balances</span><span class="p">,</span>
+    <span class="n">total_by_type</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<!-- replay: add practice/chapter06/test_statements.py -->
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_仕訳と財務諸表は作った後で書き換えられない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">entry</span> <span class="o">=</span> <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">FrozenInstanceError</span><span class="p">):</span>
+        <span class="n">entry</span><span class="o">.</span><span class="n">amount</span> <span class="o">=</span> <span class="mi">200</span>  <span class="c1"># type: ignore[misc]</span>
+    <span class="n">statements</span> <span class="o">=</span> <span class="n">build_statements</span><span class="p">([</span><span class="n">entry</span><span class="p">],</span> <span class="p">[])</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="n">FrozenInstanceError</span><span class="p">):</span>
+        <span class="n">statements</span><span class="o">.</span><span class="n">profit</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># type: ignore[misc]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_一巡の結果から財務諸表を作る</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">build_statements</span><span class="p">(</span><span class="n">OPENING</span><span class="p">,</span> <span class="n">PERIOD</span><span class="p">)</span> <span class="o">==</span> <span class="n">FinancialStatements</span><span class="p">(</span>
+        <span class="n">sales</span><span class="o">=</span><span class="mi">900_000</span><span class="p">,</span>
+        <span class="n">cost_of_sales</span><span class="o">=</span><span class="mi">500_000</span><span class="p">,</span>
+        <span class="n">gross</span><span class="o">=</span><span class="mi">400_000</span><span class="p">,</span>
+        <span class="n">operating</span><span class="o">=</span><span class="mi">162_000</span><span class="p">,</span>
+        <span class="n">profit</span><span class="o">=</span><span class="mi">152_000</span><span class="p">,</span>
+        <span class="n">assets</span><span class="o">=</span><span class="mi">2_422_000</span><span class="p">,</span>
+        <span class="n">liabilities</span><span class="o">=</span><span class="mi">1_100_000</span><span class="p">,</span>
+        <span class="n">opening_net_assets</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span>
+        <span class="n">share_issue</span><span class="o">=</span><span class="mi">200_000</span><span class="p">,</span>
+        <span class="n">dividends</span><span class="o">=</span><span class="mi">30_000</span><span class="p">,</span>
+        <span class="n">net_assets</span><span class="o">=</span><span class="mi">1_322_000</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_株主資本等変動計算書の期末残高は貸借対照表の純資産と一致する</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">build_statements</span><span class="p">(</span><span class="n">OPENING</span><span class="p">,</span> <span class="n">PERIOD</span><span class="p">)</span>
+    <span class="n">closing</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">opening_net_assets</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">share_issue</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">profit</span> <span class="o">-</span> <span class="n">s</span><span class="o">.</span><span class="n">dividends</span>
+    <span class="k">assert</span> <span class="n">closing</span> <span class="o">==</span> <span class="n">s</span><span class="o">.</span><span class="n">net_assets</span>
+    <span class="k">assert</span> <span class="n">is_balanced</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">assets</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">liabilities</span><span class="p">,</span> <span class="n">closing</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_期中の取引がなければ期首のままになる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">build_statements</span><span class="p">(</span><span class="n">OPENING</span><span class="p">,</span> <span class="p">[])</span> <span class="o">==</span> <span class="n">FinancialStatements</span><span class="p">(</span>
+        <span class="n">sales</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">cost_of_sales</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">gross</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">operating</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">profit</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">assets</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span>
+        <span class="n">liabilities</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">opening_net_assets</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span>
+        <span class="n">share_issue</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">dividends</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">net_assets</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_期首の仕訳に損益の科目があれば受け付けない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"期首"</span><span class="p">):</span>
+        <span class="n">build_statements</span><span class="p">([</span><span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"売上"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)],</span> <span class="p">[])</span>
+</code></pre></div>
+<!-- replay: add practice/chapter06/statements.py -->
+<div class="highlight"><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FinancialStatements</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""3 つの財務諸表の主な金額。"""</span>
+
+    <span class="n">sales</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">cost_of_sales</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">gross</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">operating</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">profit</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">assets</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">liabilities</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">opening_net_assets</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">share_issue</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">dividends</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">net_assets</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_statements</span><span class="p">(</span>
+    <span class="n">opening</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">JournalEntry</span><span class="p">],</span> <span class="n">period</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">JournalEntry</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FinancialStatements</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""期首の残高の仕訳と、期中・決算整理の仕訳から、財務諸表を作る。</span>
+
+<span class="sd">    税金は扱わないので、profit は経常利益であり、当期純利益でもある。</span>
+<span class="sd">    繰越利益剰余金への仕訳は、配当だけとする。</span>
+<span class="sd">    """</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">to_balances</span><span class="p">(</span><span class="n">opening</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">ACCOUNT_TYPES</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="ow">in</span> <span class="n">PROFIT_AND_LOSS_TYPES</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">start</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"期首の仕訳に、収益や費用の科目は使えない"</span><span class="p">)</span>
+    <span class="n">moves</span> <span class="o">=</span> <span class="n">to_balances</span><span class="p">(</span><span class="n">period</span><span class="p">)</span>
+    <span class="n">closing</span> <span class="o">=</span> <span class="n">to_balances</span><span class="p">(</span><span class="n">opening</span> <span class="o">+</span> <span class="n">period</span><span class="p">)</span>
+
+    <span class="n">sales</span> <span class="o">=</span> <span class="n">total_by_type</span><span class="p">(</span><span class="n">moves</span><span class="p">,</span> <span class="s2">"収益"</span><span class="p">)</span>
+    <span class="n">cost_of_sales</span> <span class="o">=</span> <span class="n">moves</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"仕入"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">gross</span> <span class="o">=</span> <span class="n">gross_profit</span><span class="p">(</span><span class="n">sales</span><span class="p">,</span> <span class="n">cost_of_sales</span><span class="p">)</span>
+    <span class="n">interest</span> <span class="o">=</span> <span class="n">moves</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"支払利息"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">expenses</span> <span class="o">=</span> <span class="n">total_by_type</span><span class="p">(</span><span class="n">moves</span><span class="p">,</span> <span class="s2">"費用"</span><span class="p">)</span>
+    <span class="n">operating</span> <span class="o">=</span> <span class="n">operating_profit</span><span class="p">(</span><span class="n">gross</span><span class="p">,</span> <span class="n">expenses</span> <span class="o">-</span> <span class="n">cost_of_sales</span> <span class="o">-</span> <span class="n">interest</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">FinancialStatements</span><span class="p">(</span>
+        <span class="n">sales</span><span class="o">=</span><span class="n">sales</span><span class="p">,</span>
+        <span class="n">cost_of_sales</span><span class="o">=</span><span class="n">cost_of_sales</span><span class="p">,</span>
+        <span class="n">gross</span><span class="o">=</span><span class="n">gross</span><span class="p">,</span>
+        <span class="n">operating</span><span class="o">=</span><span class="n">operating</span><span class="p">,</span>
+        <span class="n">profit</span><span class="o">=</span><span class="n">ordinary_profit</span><span class="p">(</span><span class="n">operating</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">interest</span><span class="p">),</span>
+        <span class="n">assets</span><span class="o">=</span><span class="n">total_by_type</span><span class="p">(</span><span class="n">closing</span><span class="p">,</span> <span class="s2">"資産"</span><span class="p">),</span>
+        <span class="n">liabilities</span><span class="o">=</span><span class="n">total_by_type</span><span class="p">(</span><span class="n">closing</span><span class="p">,</span> <span class="s2">"負債"</span><span class="p">),</span>
+        <span class="n">opening_net_assets</span><span class="o">=</span><span class="n">total_by_type</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="s2">"純資産"</span><span class="p">),</span>
+        <span class="n">share_issue</span><span class="o">=-</span><span class="n">moves</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+        <span class="n">dividends</span><span class="o">=</span><span class="n">moves</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"繰越利益剰余金"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+        <span class="n">net_assets</span><span class="o">=</span><span class="n">total_by_type</span><span class="p">(</span><span class="n">closing</span><span class="p">,</span> <span class="s2">"資産"</span><span class="p">)</span> <span class="o">-</span> <span class="n">total_by_type</span><span class="p">(</span><span class="n">closing</span><span class="p">,</span> <span class="s2">"負債"</span><span class="p">),</span>
+    <span class="p">)</span>
+</code></pre></div>
+<ul>
+<li>損益と純資産の変動は、<strong>期中の仕訳だけ</strong>（<code>moves</code>）から求めます。貸借対照表の残高は、<strong>期首と期中を合わせて</strong>（<code>closing</code>）求めます</li>
+<li>販売費及び一般管理費は、費用の合計から、売上原価と支払利息を除いた額です</li>
+<li>この章では税金を扱わないので、<code>profit</code> は、経常利益であり当期純利益でもあります</li>
+<li><code>opening + period</code> は、2 つのリストをつないだ新しいリストです</li>
+</ul>
+<!-- replay: run -->
+<div class="highlight"><pre><span></span><code>12 passed
+</code></pre></div>
+<h3 id="refactor">Refactor<a class="headerlink" href="#refactor" title="Permanent link">&para;</a></h3>
+<p>利益の計算は第 2 章、集計は第 3 章の関数を使いました。この章に新しく書いたのは、勘定の種類と、表のつなぎ方だけです。完成形は <code>lib/chapter06/statements.py</code> です。章のテストは次のとおりです。</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter06
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>12 passed
+</code></pre></div>
+<h3 id="_5">予想の答え合わせ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><code>practice/chapter06/answer.py</code> に保存して、<code>uv run python -m practice.chapter06.answer</code> で実行します。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter06.statements</span><span class="w"> </span><span class="kn">import</span> <span class="n">JournalEntry</span><span class="p">,</span> <span class="n">build_statements</span>
+
+<span class="n">opening</span> <span class="o">=</span> <span class="p">[</span><span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">1_000_000</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">period</span><span class="p">(</span><span class="n">dividend</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">JournalEntry</span><span class="p">]:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"借入金"</span><span class="p">,</span> <span class="mi">500_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"備品"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">,</span> <span class="mi">400_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"仕入"</span><span class="p">,</span> <span class="s2">"買掛金"</span><span class="p">,</span> <span class="mi">600_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"売掛金"</span><span class="p">,</span> <span class="s2">"売上"</span><span class="p">,</span> <span class="mi">900_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"売掛金"</span><span class="p">,</span> <span class="mi">500_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"給料"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">,</span> <span class="mi">150_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"支払利息"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">200_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"繰越利益剰余金"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">,</span> <span class="n">dividend</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"繰越商品"</span><span class="p">,</span> <span class="s2">"仕入"</span><span class="p">,</span> <span class="mi">100_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"減価償却費"</span><span class="p">,</span> <span class="s2">"減価償却累計額"</span><span class="p">,</span> <span class="mi">80_000</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"貸倒引当金繰入"</span><span class="p">,</span> <span class="s2">"貸倒引当金"</span><span class="p">,</span> <span class="mi">8_000</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">JournalEntry</span><span class="p">(</span><span class="o">*</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+
+
+<span class="k">for</span> <span class="n">dividend</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">30_000</span><span class="p">,</span> <span class="mi">50_000</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">build_statements</span><span class="p">(</span><span class="n">opening</span><span class="p">,</span> <span class="n">period</span><span class="p">(</span><span class="n">dividend</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"配当 </span><span class="si">{</span><span class="n">dividend</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">: 利益 </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">profit</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">、期末の純資産 </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">net_assets</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  資産 </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">assets</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> = 負債 </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">liabilities</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> + 純資産 </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">net_assets</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>配当 30,000: 利益 152,000、期末の純資産 1,322,000
+  資産 2,422,000 = 負債 1,100,000 + 純資産 1,322,000
+配当 50,000: 利益 152,000、期末の純資産 1,302,000
+  資産 2,402,000 = 負債 1,100,000 + 純資産 1,302,000
+</code></pre></div>
+<ul>
+<li>1 つ目の問い: 利益は 152,000 円です（売上 900,000 − 売上原価 500,000 − 販管費 238,000 − 利息 10,000）</li>
+<li>2 つ目の問い: 期末の純資産は 1,322,000 円です（期首 1,000,000 + 出資 200,000 + 利益 152,000 − 配当 30,000）</li>
+<li>3 つ目の問い: 利益は変わりません。配当は費用ではなく、純資産の減少です</li>
+</ul>
+<p><code>JournalEntry(*row)</code> の <code>*</code> は、組の中身を、順に引数として渡す書き方です。</p>
+<h3 id="_6">ノートブックで試す<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p><code>notebooks/ch06_modules_and_statements.ipynb</code> を開き、「Parameters」のセルで、売上・仕入・配当を変えて、上から順に実行します。この章のノートブックには、スライダーはありません。</p>
+<h2 id="65">6.5 規則で言うと<a class="headerlink" href="#65" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>正しくない値のデータは、作れないようにする</strong>（<code>__post_init__</code>）</li>
+<li><strong>前の章の関数を読み込んで使う。</strong> 式をコピーしない</li>
+<li><strong>表のつながりを、テストにする。</strong> 期末の純資産は、2 つの道で求めて一致させる</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">混同しやすい点</th>
+<th style="text-align: left;">違い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">配当と費用</td>
+<td style="text-align: left;">配当は利益の分配で、費用ではありません</td>
+</tr>
+<tr>
+<td style="text-align: left;">出資と収益</td>
+<td style="text-align: left;">出資は純資産を増やしますが、収益ではありません（資本取引と損益取引の区分）</td>
+</tr>
+<tr>
+<td style="text-align: left;">仕入と売上原価</td>
+<td style="text-align: left;">期末の商品を繰越商品に移した後の仕入の残りが、売上原価になります</td>
+</tr>
+</tbody>
+</table>
+<p><strong>このモデルが成り立たない場面</strong>: 勘定科目は、この章で使うものだけです。税金、準備金の積立、固定資産の売却などは扱いません。期首の仕訳は、貸借対照表の科目だけという約束で、残高がマイナスの現金も断りません。</p>
+<h2 id="66">6.6 練習問題<a class="headerlink" href="#66" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">想起</td>
+<td style="text-align: left;">本文を閉じて、一巡の 4 つの手順を書いてください</td>
+</tr>
+<tr>
+<td style="text-align: left;">生成</td>
+<td style="text-align: left;">仕訳のリストから、指定した勘定科目の残高を返す関数 <code>account_balance</code> を、テストから書いてください。仕訳がない科目は 0 です</td>
+</tr>
+<tr>
+<td style="text-align: left;">多様</td>
+<td style="text-align: left;">6.2 の取引から借入れの仕訳を除くと、利益、資産、負債はどう変わりますか</td>
+</tr>
+<tr>
+<td style="text-align: left;">交互</td>
+<td style="text-align: left;">第 4 章の復習です。400,000 円の備品を耐用年数 5 年の定額法で償却すると、1 年分はいくらで、6.2 の減価償却費と一致しますか</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>解答（先に自分で取り組んでから、開いてください）</summary>
+<p><strong>想起</strong>: 6.3 の一巡と見比べます。</p>
+<p><strong>生成</strong>: 実装の例です。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">account_balance</span><span class="p">(</span><span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">JournalEntry</span><span class="p">],</span> <span class="n">account</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">to_balances</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_科目の残高</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="p">[</span><span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)]</span>
+    <span class="k">assert</span> <span class="n">account_balance</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">100</span>
+    <span class="k">assert</span> <span class="n">account_balance</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="s2">"売上"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+</code></pre></div>
+<p><strong>多様</strong>: 利益は変わりません。資産と負債が、500,000 円ずつ減ります。この例では、現金の残高は 1,110,000 円になります。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_多様の解答</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"備品"</span><span class="p">,</span> <span class="s2">"現金"</span><span class="p">,</span> <span class="mi">400_000</span><span class="p">),</span>
+        <span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">200_000</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">build_statements</span><span class="p">([</span><span class="n">JournalEntry</span><span class="p">(</span><span class="s2">"現金"</span><span class="p">,</span> <span class="s2">"資本金"</span><span class="p">,</span> <span class="mi">1_000_000</span><span class="p">)],</span> <span class="n">entries</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">profit</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">assets</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">liabilities</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1_200_000</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>交互</strong>: 400,000 ÷ 5 = 80,000 円で、一致します。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_交互の解答</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">straight_line_depreciation</span><span class="p">(</span><span class="mi">400_000</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">80_000</span>
+</code></pre></div>
+</details>
+<h3 id="_7">到達チェック<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>ノートを閉じて、白紙に書き出してください。書けなかった項目は、該当する章に戻ります。</p>
+<ol>
+<li>貸借対照表の 3 つの部と、資産の部の 3 つの区分（<a href="../01-preparation-and-first-test/">第 1 章</a>）</li>
+<li>損益計算書の 5 つの利益を、上から順に（<a href="../02-data-types-and-variables/">第 2 章</a>）</li>
+<li>勘定の 5 つの種類と、それぞれが増える側（<a href="../03-containers-and-journal/">第 3 章</a>）</li>
+<li>決算整理の例を 4 つ（<a href="../04-functions-and-adjustments/">第 4 章</a>、<a href="../05-control-flow-and-inventory/">第 5 章</a>）</li>
+<li>企業会計原則の一般原則 7 つ（この章）</li>
+</ol>
+<details class="note">
+<summary>解答（到達チェック）</summary>
+<ol>
+<li>資産・負債・純資産。資産の部は、流動資産・固定資産・繰延資産</li>
+<li>売上総利益、営業利益、経常利益、税引前当期純利益、当期純利益</li>
+<li>資産と費用は借方、負債・純資産・収益は貸方で増える</li>
+<li>売上原価の算定（期末の商品）、減価償却、貸倒引当金、経過勘定、棚卸減耗費と商品評価損などから 4 つ</li>
+<li>真実性、正規の簿記、資本取引・損益取引区分、明瞭性、継続性、保守主義、単一性</li>
+</ol>
+</details>
+<h2 id="67">6.7 振り返り<a class="headerlink" href="#67" title="Permanent link">&para;</a></h2>
+<ul>
+<li>財務諸表のつながりが崩れる入力を作れますか。作れないとしたら、なぜですか</li>
+<li>第 1 部で、一番つまずいた所はどこでしたか</li>
+</ul>
+<h2 id="68">6.8 まとめ<a class="headerlink" href="#68" title="Permanent link">&para;</a></h2>
+<ul>
+<li>仕訳をデータクラスにして、おかしな仕訳を作れないようにした</li>
+<li>前の章の関数を組み合わせて、3 つの表の金額と、そのつながりを確かめた</li>
+</ul>
+<p>第 1 部はここまでです。第 2 部では、図の描き方を学び、損益分岐点を分析します（第 7 章は準備中です）。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/k2works" target="_blank" rel="noopener" title="GitHub Repository/getting-started-accounting" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.integrate", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+      
+        <script src="../../../assets/js/extra.js"></script>
+      
+        <script src="../../../assets/js/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
