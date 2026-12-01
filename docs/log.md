@@ -1,6 +1,7 @@
 # Docs Update Log
 
 ## 2026-12-01
+* **Creation**: 「会計・ファイナンスのためのプログラミング入門」の第 5 部に [第 18 章](/article/accounting-programming/18-portfolio-and-capm.md)、[第 19 章](/article/accounting-programming/19-cost-of-capital-and-valuation.md)、[第 20 章](/article/accounting-programming/20-derivatives.md) を追加し、全 20 章を揃えた（claude-code/claude-sonnet-5-5）
 * **Creation**: 「会計・ファイナンスのためのプログラミング入門」の第 4 部に [第 14 章](/article/accounting-programming/14-groupby-and-cost-accounting.md)、[第 15 章](/article/accounting-programming/15-standard-cost-variances.md)、[第 16 章](/article/accounting-programming/16-tax-and-deferred-tax.md)、[第 17 章](/article/accounting-programming/17-consolidation-and-goodwill.md) を追加（claude-code/claude-sonnet-5-5）
 * **Creation**: 「会計・ファイナンスのためのプログラミング入門」の第 3 部に [第 11 章](/article/accounting-programming/11-pandas-and-cash-flow.md)、[第 12 章](/article/accounting-programming/12-profitability-and-growth.md)、[第 13 章](/article/accounting-programming/13-safety-productivity-and-stock-indicators.md) を追加（claude-code/claude-sonnet-5-5）
 * **Creation**: 「会計・ファイナンスのためのプログラミング入門」に [第 9 章](/article/accounting-programming/09-numpy-and-present-value.md) と [第 10 章](/article/accounting-programming/10-scipy-and-investment-appraisal.md) を追加（claude-code/claude-sonnet-5-5）

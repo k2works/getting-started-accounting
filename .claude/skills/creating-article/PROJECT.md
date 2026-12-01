@@ -29,7 +29,7 @@
 | ノートブックの生成 | `uv run python -m tools.build_notebooks` |
 | ノートブックの起動 | リポジトリ直下で `npm run notebook:accounting` |
 | 変異確認 | `uv run python -m article_tools.mutate lib/chapterNN/xxx.py`（生き残りがあっても終了コードは 0。出力を読む） |
-| 記事の手順の再現 | `uv run python -m tools.replay_article ../../../docs/article/{連載}/{0[2-9],1?}-*.md`（章を足したら範囲を確かめる。CI には未登録。第 1 章は目印がない） |
+| 記事の手順の再現 | `uv run python -m tools.replay_article ../../../docs/article/{連載}/{0[2-9],1[0-9],20}-*.md`（章を足したら範囲を確かめる。CI には未登録。第 1 章は目印がない） |
 | サイトのビルド | リポジトリ直下で `npm run docs:build`。Docker が停止していても成功で終わるので、`site/` の出力で確かめる |
 
 ## 章を足すときに触るファイル
@@ -52,7 +52,8 @@
 - スライダーは手で書かず、`tools/notebooks/chNN.py` に `Interaction` として登録する。ノートブックは手で編集しない
 - ノートブックを JupyterLab や IDE で実行して保存すると、実行結果が残り、テストが落ちる。コミットの前と全検査の前に `uv run python -m tools.build_notebooks` で生成し直す。利用者が開いている可能性があるときは、上書きする前に確認する
 - スライダーの中の例外は、ノートブックの実行を失敗させない。`tools/notebook_check.find_errors` と `test/sliders/` で検査する
-- スライダーの型は、整数（`IntRange`）と小数（`FloatRange`）。2 つの値の制約（割引率 > 成長率など）の検査は、使う章で足す
+- スライダーの型は、整数（`IntRange`）と小数（`FloatRange`）。2 つの値の制約（割引率 > 成長率など）がある図は、`test/sliders/` で 2 つのスライダーの全部の組み合わせを描き、計算できない組み合わせでは図に理由を出すことを確かめる
+- 最適化のテストは、初期値と違う答えになる例を使う。初期値と答えが同じだと、目的関数の符号を反対にしても通る（第 18 章の接点ポートフォリオで起きた）。最適化が失敗した場合の例外にも、テストを置く
 - 画面の確認は、ノートブックを `practice/` の下に複製して開く（原本に実行結果が保存されないようにする）
 - 特定の資格試験を前提にした表現を、記事とノートブックに入れない
 - 手元の参照資料（`docs/article/財務・会計*.md`）は、Git にもサイトにも載せず、記事からリンクしない

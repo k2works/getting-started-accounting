@@ -111,6 +111,9 @@ nav:
           - 第 15 章 標準原価の差異分析: article/accounting-programming/15-standard-cost-variances.md
           - 第 16 章 税務調整と税効果会計: article/accounting-programming/16-tax-and-deferred-tax.md
           - 第 17 章 合併ののれんと連結会計: article/accounting-programming/17-consolidation-and-goodwill.md
+          - 第 18 章 ポートフォリオと CAPM: article/accounting-programming/18-portfolio-and-capm.md
+          - 第 19 章 資本コストと企業価値: article/accounting-programming/19-cost-of-capital-and-valuation.md
+          - 第 20 章 デリバティブ: article/accounting-programming/20-derivatives.md
   - リファレンス:
       - 概要: reference/index.md
       - よいソフトウェアとは: reference/よいソフトウェアとは.md
