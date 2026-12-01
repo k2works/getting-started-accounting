@@ -15,6 +15,7 @@
     "vault:rekey": "gulp vault:rekey",
     "okf:check": "gulp okf:check",
     "okf:viz": "gulp okf:viz",
+    "notebook:accounting": "node ops/scripts/notebook.js accounting-programming",
     "claude:yolo": "claude --enable-auto-mode",
     "copilot:yolo": "copilot --allow-all-tools",
     "codex:yolo": "codex --yolo",

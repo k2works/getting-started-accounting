@@ -21,3 +21,7 @@ site/
 
 # Claude Code ローカル設定
 .claude/settings.local.json
+
+# 市販講座を要約した手元の参照資料（Git にもサイトにも載せない）
+# ファイル名が NFD でも一致するように、濁点のない部分だけで指定する
+docs/article/財務・会計*.md

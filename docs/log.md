@@ -1,5 +1,8 @@
 # Docs Update Log
 
+## 2026-12-01
+* **Creation**: 連載 [会計・ファイナンスのためのプログラミング入門](/article/accounting-programming/index.md) を新規作成。[この記事の読み方](/article/accounting-programming/how-to-read.md) と [第 1 章 準備とはじめてのテスト](/article/accounting-programming/01-preparation-and-first-test.md) を追加し、[記事索引](/article/index.md) の方針文を、このリポジトリの記事と外部リンクの 2 区分に変更。MkDocs のナビゲーションに登録し、`pymdownx.details` を有効化（claude-code/claude-sonnet-5-5）
+
 ## 2026-11-28
 * **Creation**: [関数型プログラミングガイド（TypeScript 編）](/reference/関数型プログラミングガイド_TypeScript編.md) を作成（claude-code/claude-sonnet-5-5）
 * **Update**: TypeScript 編の追加に合わせて、[リファレンス索引](/reference/index.md) と MkDocs のナビゲーションに登録し、[Kotlin 編](/reference/関数型プログラミングガイド_Kotlin編.md)・[Rust 編](/reference/関数型プログラミングガイド_Rust編.md)・[Scala 編](/reference/関数型プログラミングガイド_Scala編.md) の参考資料にリンクを追加。TypeScript 編の参考資料にあった、存在しないファイルへのリンクを削除（claude-code/claude-sonnet-5-5）
