@@ -10,10 +10,15 @@ from lib.chapter09.time_value import net_present_value
 _RATE_TOLERANCE = 1e-9
 
 
-def after_tax_cost_of_debt(interest_rate: float, tax_rate: float) -> float:
-    """税引後の負債コスト = 利子率 ×（1 − 税率）。"""
+def _check_tax_rate(tax_rate: float) -> None:
+    """税率は小数（0.3 は 30%）。第 2・10・16 章の整数のパーセントとは違う。"""
     if not 0 <= tax_rate <= 1:
         raise ValueError("税率は 0 以上 1 以下にする")
+
+
+def after_tax_cost_of_debt(interest_rate: float, tax_rate: float) -> float:
+    """税引後の負債コスト = 利子率 ×（1 − 税率）。"""
+    _check_tax_rate(tax_rate)
     return interest_rate * (1 - tax_rate)
 
 
@@ -86,6 +91,7 @@ def mm_value(unlevered_value: float, debt: float, tax_rate: float = 0.0) -> floa
 
     負債が一定で永久に続き、節税を使える利益があり、倒産の費用がないと仮定する。
     """
+    _check_tax_rate(tax_rate)
     return unlevered_value + tax_rate * debt
 
 
@@ -99,5 +105,6 @@ def mm_cost_of_equity(
     """MM 理論の株主資本コスト。負債の割合が高いほど大きくなる。"""
     if equity <= 0:
         raise ValueError("株主資本は 0 より大きくする")
+    _check_tax_rate(tax_rate)
     spread = unlevered_cost - cost_of_debt
     return unlevered_cost + spread * (1 - tax_rate) * debt / equity

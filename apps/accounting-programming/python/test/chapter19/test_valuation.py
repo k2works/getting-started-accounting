@@ -129,6 +129,14 @@ def test_株主資本が0以下なら株主資本コストは計算できない(
         mm_cost_of_equity(0.08, 0.03, 400, 0)
 
 
+@pytest.mark.parametrize("rate", [-0.1, 1.1])
+def test_範囲の外の税率のMM理論は受け付けない(rate: float) -> None:
+    with pytest.raises(ValueError, match="税率"):
+        mm_value(1_000, 400, tax_rate=rate)
+    with pytest.raises(ValueError, match="税率"):
+        mm_cost_of_equity(0.08, 0.03, 400, 600, tax_rate=rate)
+
+
 @pytest.mark.parametrize(("debt", "tax_rate"), [(0, 0.3), (400, 0.0), (400, 0.3)])
 def test_MM理論とWACCは同じ企業価値になる(debt: int, tax_rate: float) -> None:
     # 負債も営業利益も、永久に一定と仮定する

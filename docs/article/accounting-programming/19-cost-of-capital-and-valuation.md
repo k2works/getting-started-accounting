@@ -17,7 +17,7 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-01T00:00:00Z }
 
 図の読み方です。横軸が配当の成長率、縦軸が理論株価です。成長率が株主資本コストに近づくと、株価は急に大きくなります。黒い丸は、選んだ成長率です。図は、仮の値の例です。
 
-記号の意味は、[この記事の読み方](how-to-read.md#symbols) で確認できます。
+記号の意味は、[この記事の読み方](how-to-read.md#symbols) で確認できます。この章は、率を**小数**（0.08 は 8%、税率 0.3 は 30%）で受け取ります。第 2・10・16 章の税率（整数のパーセント。30 は 30%）とは違うので、注意してください。
 
 | 項目 | 内容 |
 | :--- | :--- |
@@ -136,10 +136,15 @@ ModuleNotFoundError: No module named 'practice.chapter19.valuation'
 
 <!-- replay: add practice/chapter19/valuation.py -->
 ```python
-def after_tax_cost_of_debt(interest_rate: float, tax_rate: float) -> float:
-    """税引後の負債コスト = 利子率 ×（1 − 税率）。"""
+def _check_tax_rate(tax_rate: float) -> None:
+    """税率は小数（0.3 は 30%）。第 2・10・16 章の整数のパーセントとは違う。"""
     if not 0 <= tax_rate <= 1:
         raise ValueError("税率は 0 以上 1 以下にする")
+
+
+def after_tax_cost_of_debt(interest_rate: float, tax_rate: float) -> float:
+    """税引後の負債コスト = 利子率 ×（1 − 税率）。"""
+    _check_tax_rate(tax_rate)
     return interest_rate * (1 - tax_rate)
 
 
@@ -384,6 +389,14 @@ def test_株主資本が0以下なら株主資本コストは計算できない(
         mm_cost_of_equity(0.08, 0.03, 400, 0)
 
 
+@pytest.mark.parametrize("rate", [-0.1, 1.1])
+def test_範囲の外の税率のMM理論は受け付けない(rate: float) -> None:
+    with pytest.raises(ValueError, match="税率"):
+        mm_value(1_000, 400, tax_rate=rate)
+    with pytest.raises(ValueError, match="税率"):
+        mm_cost_of_equity(0.08, 0.03, 400, 600, tax_rate=rate)
+
+
 @pytest.mark.parametrize(("debt", "tax_rate"), [(0, 0.3), (400, 0.0), (400, 0.3)])
 def test_MM理論とWACCは同じ企業価値になる(debt: int, tax_rate: float) -> None:
     # 負債も営業利益も、永久に一定と仮定する
@@ -404,6 +417,7 @@ def mm_value(unlevered_value: float, debt: float, tax_rate: float = 0.0) -> floa
 
     負債が一定で永久に続き、節税を使える利益があり、倒産の費用がないと仮定する。
     """
+    _check_tax_rate(tax_rate)
     return unlevered_value + tax_rate * debt
 
 
@@ -417,6 +431,7 @@ def mm_cost_of_equity(
     """MM 理論の株主資本コスト。負債の割合が高いほど大きくなる。"""
     if equity <= 0:
         raise ValueError("株主資本は 0 より大きくする")
+    _check_tax_rate(tax_rate)
     spread = unlevered_cost - cost_of_debt
     return unlevered_cost + spread * (1 - tax_rate) * debt / equity
 ```
@@ -425,7 +440,7 @@ def mm_cost_of_equity(
 
 <!-- replay: run -->
 ```text
-34 passed
+36 passed
 ```
 
 ### 架空の会社の WACC
@@ -496,7 +511,7 @@ def company_wacc(
 
 <!-- replay: run -->
 ```text
-36 passed
+38 passed
 ```
 
 ### Refactor
@@ -508,7 +523,7 @@ uv run pytest test/chapter19
 ```
 
 ```text
-39 passed
+41 passed
 ```
 
 ### 予想の答え合わせ
