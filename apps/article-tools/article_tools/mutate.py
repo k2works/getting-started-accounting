@@ -41,6 +41,10 @@ _ARITH: dict[type[ast.operator], type[ast.operator]] = {
     ast.FloorDiv: ast.Div,
     ast.Mod: ast.FloorDiv,
 }
+# 入れ替えの先がもう 1 つある演算子。/ と // の取り違えを見分けるため
+_ARITH_EXTRA: dict[type[ast.operator], tuple[type[ast.operator], ...]] = {
+    ast.Div: (ast.FloorDiv,),
+}
 _COMPARE: dict[type[ast.cmpop], type[ast.cmpop]] = {
     ast.Lt: ast.LtE,
     ast.LtE: ast.Lt,
@@ -65,7 +69,7 @@ HINTS = {
     "少し変えても結果が変わらず、等価になりやすい",
     "maxmin": "候補が 1 つに決まる場面（要素が 1 つ・default だけ）では、"
     "max と min は等価",
-    "arith": "0・1 との演算（x * 1 と x / 1、x + 0 と x - 0）や、"
+    "arith": "0・1 との演算（x * 1 と x / 1、x / 1 と x // 1、x + 0 と x - 0）や、"
     "2 ** 2 と 2 * 2 は等価",
     "abs": "引数が常に非負なら、abs の除去は等価",
     "neg": "0 の符号の反転や、2 乗される値の符号の反転は等価",
@@ -146,17 +150,16 @@ def _annotations(node: ast.AST) -> list[ast.AST | None]:
 
 
 def _all_values(node: ast.AST) -> list[ast.AST | None]:
-    """`__all__ = [...]` の右辺（名前の文字列の並び）。"""
+    """`__all__ = [...]`・`__all__ += [...]` の文（名前の文字列の並び）。"""
     targets: list[ast.expr]
-    value: ast.expr | None
     if isinstance(node, ast.Assign):
-        targets, value = node.targets, node.value
+        targets = node.targets
     elif isinstance(node, ast.AnnAssign | ast.AugAssign):
-        targets, value = [node.target], node.value
+        targets = [node.target]
     else:
         return []
     named = any(isinstance(t, ast.Name) and t.id == "__all__" for t in targets)
-    return [value] if named else []
+    return [node] if named else []
 
 
 def _docstring(node: ast.AST) -> list[ast.AST | None]:
@@ -200,9 +203,10 @@ def _sites(tree: ast.Module) -> list[tuple[str, ast.AST, _Edit]]:
 
 
 def _edits(node: ast.AST) -> list[tuple[str, _Edit]]:  # noqa: C901 （種類の一覧）
-    if isinstance(node, ast.BinOp) and type(node.op) in _ARITH:
-        swapped = _ARITH[type(node.op)]
-        return [("arith", lambda n: _set(n, "op", swapped()))]
+    if isinstance(node, ast.BinOp | ast.AugAssign) and type(node.op) in _ARITH:
+        # 累積代入（+= -= など）も、同じ入れ替えをする
+        swapped = [_ARITH[type(node.op)], *_ARITH_EXTRA.get(type(node.op), ())]
+        return [("arith", _swap_op(new)) for new in swapped]
     if isinstance(node, ast.Compare):
         return [
             ("compare", _swap_compare(i, _COMPARE[type(op)]))
@@ -237,6 +241,13 @@ def _edits(node: ast.AST) -> list[tuple[str, _Edit]]:  # noqa: C901 （種類の
 def _set(node: ast.AST, name: str, value: object) -> ast.AST:
     setattr(node, name, value)
     return node
+
+
+def _swap_op(swapped: type[ast.operator]) -> _Edit:
+    def edit(node: ast.AST) -> ast.AST:
+        return _set(node, "op", swapped())
+
+    return edit
 
 
 def _swap_compare(index: int, swapped: type[ast.cmpop]) -> _Edit:

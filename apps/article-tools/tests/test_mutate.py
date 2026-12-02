@@ -41,8 +41,39 @@ def test_算術の演算子を1か所ずつ入れ替える() -> None:
 def test_入れ子の演算の内側と外側を取り違えない() -> None:
     mutants = _sources("y = a * b / 2\n", "arith")
     assert sorted(mutants) == sorted(
-        [_normalized("y = a / b / 2"), _normalized("y = a * b * 2")]
+        [
+            _normalized("y = a / b / 2"),
+            _normalized("y = a * b * 2"),
+            _normalized("y = a * b // 2"),
+        ]
     )
+
+
+def test_真の除算は切り捨て除算にも変異させる() -> None:
+    mutants = _sources("y = a / b\n", "arith")
+    assert sorted(mutants) == sorted(
+        [_normalized("y = a * b"), _normalized("y = a // b")]
+    )
+
+
+def test_累積代入の演算子も入れ替える() -> None:
+    mutants = _sources("x += a\nx -= b\n", "arith")
+    assert sorted(mutants) == sorted(
+        [_normalized("x -= a\nx -= b"), _normalized("x += a\nx += b")]
+    )
+
+
+def test_累積代入の変異は種類と行と元の記述を持つ() -> None:
+    (mutant,) = generate_mutants("\n\nx += a\n")
+    assert (mutant.kind, mutant.line, mutant.description) == (
+        "arith",
+        3,
+        "x += a → x -= a",
+    )
+
+
+def test_all_への累積代入は変異させない() -> None:
+    assert generate_mutants('__all__ = ["a"]\n__all__ += ["b"]\n') == []
 
 
 def test_べき乗と切り捨て除算と剰余も変異させる() -> None:
