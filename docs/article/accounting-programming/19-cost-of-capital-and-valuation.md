@@ -502,6 +502,7 @@ def company_wacc(
     負債の利子率は「支払利息 ÷ 期末の借入金」と仮定する。借入金が 0 なら求められない。
     """
     d = data[year].to_dict()
+    # 株価（円）× 株数（千株）= 千円。借入金と同じ単位になる
     equity = d["share_price_yen"] * d["shares_thousand"]
     debt = d["short_term_loans"] + d["long_term_loans"]
     if debt == 0:
@@ -598,7 +599,7 @@ print(f"{mm_value(1_000, 400, 0.30):,.0f}")
         assert perpetuity_value(40, 40 / 800) == pytest.approx(800)
     ```
 
-    **交互**: 株主資本コストは 7% で、WACC は 0.6 × 7% + 0.4 × 2.1% = 5.04% です。
+    **交互**: 株主資本コストは 7% で、WACC は 0.6 × 7% + 0.4 × 2.1% = 5.04% です。CAPM の式は、第 18 章の `capm_return`（`from lib.chapter18.portfolio import capm_return`）を使います。
 
     ```python
     def test_交互の解答() -> None:

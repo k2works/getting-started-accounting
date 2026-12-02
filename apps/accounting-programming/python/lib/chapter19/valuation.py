@@ -46,6 +46,7 @@ def company_wacc(
     負債の利子率は「支払利息 ÷ 期末の借入金」と仮定する。借入金が 0 なら求められない。
     """
     d = data[year].to_dict()
+    # 株価（円）× 株数（千株）= 千円。借入金と同じ単位になる
     equity = d["share_price_yen"] * d["shares_thousand"]
     debt = d["short_term_loans"] + d["long_term_loans"]
     if debt == 0:
