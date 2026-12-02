@@ -38,11 +38,13 @@ def company_wacc(
     """架空の会社の WACC。
 
     株主資本は株式の時価、負債は借入金の帳簿の金額とし、
-    負債の利子率は「支払利息 ÷ 期末の借入金」と仮定する。
+    負債の利子率は「支払利息 ÷ 期末の借入金」と仮定する。借入金が 0 なら求められない。
     """
     d = data[year].to_dict()
     equity = d["share_price_yen"] * d["shares_thousand"]
     debt = d["short_term_loans"] + d["long_term_loans"]
+    if debt == 0:
+        raise ValueError("借入金が 0 の会社は、負債の利子率を求められない")
     return wacc(equity, debt, cost_of_equity, d["interest_expense"] / debt, tax_rate)
 
 

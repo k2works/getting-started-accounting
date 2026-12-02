@@ -148,3 +148,10 @@ def test_架空の会社のWACCは株式の時価と借入金から求める() -
     debt = 9_500 + 24_000
     debt_cost = 1_100 / debt
     assert result == pytest.approx(wacc(market_equity, debt, 0.08, debt_cost, 0.30))
+
+
+def test_借入金がない会社の負債の利子率は求められない() -> None:
+    data = load_company()
+    data.loc[["short_term_loans", "long_term_loans"], "FY3"] = 0
+    with pytest.raises(ValueError, match="借入金"):
+        company_wacc(data, "FY3", cost_of_equity=0.08, tax_rate=0.30)
