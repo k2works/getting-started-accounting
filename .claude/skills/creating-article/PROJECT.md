@@ -21,7 +21,7 @@
 | 目的 | コマンド |
 | :--- | :--- |
 | 環境 | `uv sync --locked` |
-| 全部 | `uv run tox -e all` |
+| 全部 | `uv run tox`（引数なし。`test`・`lint`・`type`・`articles` を順に実行する。以前の `tox -e all` は廃止） |
 | テスト + カバレッジ | `uv run tox -e test` |
 | lint・型 | `uv run tox -e lint`、`uv run tox -e type` |
 | 記事の検査 | `uv run tox -e articles`（`check_articles`・`check_predictions`・`render_figures --check`） |
