@@ -18,6 +18,7 @@ from matplotlib.figure import Figure
 from matplotlib.patches import Rectangle
 
 from tools.build_notebooks import NOTEBOOKS, NOTEBOOKS_DIR
+from tools.figure_text import non_ascii_texts
 from tools.sliders import Interaction, IntRange
 
 # 端と中央の値の組合せの数の上限（超えるときは、仕様を分けるなどの見直しをする）
@@ -95,7 +96,8 @@ def test_端と初期値のすべての組合せで図が描ける(
         assert figure.axes, combination
         assert heights or values, combination
         assert all(math.isfinite(h) for h in [*heights, *values]), combination
-        figure.canvas.draw()
+        # 日本語フォントがない環境で、文字化けしない（ASCII だけ）
+        assert non_ascii_texts(figure) == [], combination
         plt.close(figure)
 
 

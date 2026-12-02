@@ -6,29 +6,19 @@
 
 import matplotlib.pyplot as plt
 import pytest
-from matplotlib.figure import Figure
-from matplotlib.text import Text
 
 from tools.figure_registry import FIGURES
-
-
-def _non_ascii_texts(figure: Figure) -> list[str]:
-    figure.canvas.draw()
-    return [
-        t.get_text()
-        for t in figure.findobj(Text)
-        if isinstance(t, Text) and not t.get_text().replace("−", "-").isascii()
-    ]
+from tools.figure_text import non_ascii_texts
 
 
 @pytest.mark.parametrize("name", sorted(FIGURES))
 def test_図の中の文字はASCIIだけ(name: str) -> None:
-    assert _non_ascii_texts(FIGURES[name]()) == []
+    assert non_ascii_texts(FIGURES[name]()) == []
 
 
 @pytest.mark.filterwarnings("ignore:Glyph:UserWarning")
 def test_規則は日本語の文字を見つける() -> None:
     figure, ax = plt.subplots()
     ax.set_title("貸借対照表")
-    assert _non_ascii_texts(figure) == ["貸借対照表"]
+    assert non_ascii_texts(figure) == ["貸借対照表"]
     plt.close(figure)
