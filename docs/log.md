@@ -1,5 +1,9 @@
 # Docs Update Log
 
+## 2026-12-02
+* **Update**: Bolt 8 のレビューの指摘に対応し、[第 5 章](/article/accounting-programming/05-control-flow-and-inventory.md)・[第 10 章](/article/accounting-programming/10-scipy-and-investment-appraisal.md)・[第 11 章](/article/accounting-programming/11-pandas-and-cash-flow.md)・[第 16 章](/article/accounting-programming/16-tax-and-deferred-tax.md)・[この記事の読み方](/article/accounting-programming/how-to-read.md) を修正し、第 8・9・18〜20 章に記号表へのリンクを追加（claude-code/claude-sonnet-5-5）
+* **Creation**: [会計・ファイナンスのためのプログラミング入門 全体レビュー（Bolt 8）](/review/accounting-programming_review_20261202.md) を作成。5 視点のレビューを統合（claude-code/claude-sonnet-5-5）
+
 ## 2026-12-01
 * **Creation**: 「会計・ファイナンスのためのプログラミング入門」の第 5 部に [第 18 章](/article/accounting-programming/18-portfolio-and-capm.md)、[第 19 章](/article/accounting-programming/19-cost-of-capital-and-valuation.md)、[第 20 章](/article/accounting-programming/20-derivatives.md) を追加し、全 20 章を揃えた（claude-code/claude-sonnet-5-5）
 * **Creation**: 「会計・ファイナンスのためのプログラミング入門」の第 4 部に [第 14 章](/article/accounting-programming/14-groupby-and-cost-accounting.md)、[第 15 章](/article/accounting-programming/15-standard-cost-variances.md)、[第 16 章](/article/accounting-programming/16-tax-and-deferred-tax.md)、[第 17 章](/article/accounting-programming/17-consolidation-and-goodwill.md) を追加（claude-code/claude-sonnet-5-5）
