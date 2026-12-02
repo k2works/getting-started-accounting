@@ -26,8 +26,7 @@ def deferred_tax(temporary_difference: int, tax_rate_percent: int) -> int:
 
     1 円未満は、金額の小さい側に切り捨てる。
     """
-    amount = tax_shield(abs(temporary_difference), tax_rate_percent)
-    return amount if temporary_difference >= 0 else -amount
+    return tax_shield(temporary_difference, tax_rate_percent)
 
 
 def tax_expense(

@@ -147,6 +147,21 @@ def test_節税額は費用に税率を掛けて1円未満を切り捨てる() -
     assert tax_shield(expense=99, tax_rate_percent=30) == 29
 
 
+def test_費用がマイナスでも切り捨ては0の方向にする() -> None:
+    assert tax_shield(expense=-99, tax_rate_percent=30) == -29
+    assert tax_shield(expense=-1, tax_rate_percent=30) == 0
+
+
+def test_売却損が1円でも手取りが売却価格を上回らない() -> None:
+    assert (
+        after_tax_sale_proceeds(price=999, book_value=1_000, tax_rate_percent=30) == 999
+    )
+
+
+def test_営業利益がマイナスで端数が出ても税金は0の方向に切り捨てる() -> None:
+    assert fcf_from_operating_profit(-1, 30, 0, 0, 0) == -1
+
+
 def test_帳簿価額より安く売ると損失の節税分だけ手取りが増える() -> None:
     assert (
         after_tax_sale_proceeds(price=600, book_value=1_000, tax_rate_percent=30) == 720

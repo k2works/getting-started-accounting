@@ -47,6 +47,14 @@ def test_ちょうど全部を払い出すと在庫は0(method) -> None:  # type
     "method",
     [fifo_inventory, moving_average_inventory, periodic_average_inventory],
 )
+def test_払い出しが続いても残りの在庫は正しく減る(method) -> None:  # type: ignore[no-untyped-def]
+    assert method([("in", 10, 100), ("out", 5, 0), ("out", 5, 0)]) == 0
+
+
+@pytest.mark.parametrize(
+    "method",
+    [fifo_inventory, moving_average_inventory, periodic_average_inventory],
+)
 def test_在庫より多くは払い出せない(method) -> None:  # type: ignore[no-untyped-def]
     with pytest.raises(ValueError, match="在庫"):
         method([("in", 3, 100), ("out", 4, 0)])

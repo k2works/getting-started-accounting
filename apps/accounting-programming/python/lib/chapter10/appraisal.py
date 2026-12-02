@@ -85,13 +85,14 @@ def working_capital(receivables: int, inventory: int, payables: int) -> int:
 
 
 def tax_shield(expense: int, tax_rate_percent: int) -> int:
-    """費用による節税額 = 費用 × 税率。1 円未満は切り捨てる。
+    """費用による節税額 = 費用 × 税率。1 円未満は 0 の方向に切り捨てる。
 
-    ほかに課税される利益が十分にあることが前提。
+    ほかに課税される利益が十分にあることが前提。費用がマイナスなら、節税額もマイナス。
     """
     if not 0 <= tax_rate_percent <= 100:
         raise ValueError("税率は 0 以上 100 以下のパーセントで指定する")
-    return expense * tax_rate_percent // 100
+    amount = abs(expense) * tax_rate_percent // 100
+    return amount if expense >= 0 else -amount
 
 
 def fcf_from_operating_profit(
