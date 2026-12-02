@@ -231,6 +231,8 @@ def pretax_profit(
 
 `pytest.mark.parametrize` は、値を変えて同じテストを繰り返す書き方です。下の例では、1 つの関数が、2 件のテストになります。
 
+1 行目からの `import` を、次のように書き換えます。`import pytest` を足し、`from` の行との間は 1 行空けます。
+
 <!-- replay: imports practice/chapter02/test_income_statement.py -->
 ```python
 import pytest
