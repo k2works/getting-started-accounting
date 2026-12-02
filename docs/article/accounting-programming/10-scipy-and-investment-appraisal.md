@@ -393,7 +393,7 @@ from practice.chapter10.appraisal import (
     internal_rates,
     payback_period,
     profitability_index,
-    tax_shield,
+    tax_amount,
     working_capital,
 )
 ```
@@ -421,14 +421,14 @@ def test_運転資本が減ればフリーキャッシュフローは増える()
     assert fcf_from_operating_profit(1_000, 30, 0, -100, 0) == 800
 
 
-def test_節税額は費用に税率を掛けて1円未満を切り捨てる() -> None:
-    assert tax_shield(expense=200, tax_rate_percent=30) == 60
-    assert tax_shield(expense=99, tax_rate_percent=30) == 29
+def test_税額は金額に税率を掛けて1円未満を切り捨てる() -> None:
+    assert tax_amount(amount=200, tax_rate_percent=30) == 60
+    assert tax_amount(amount=99, tax_rate_percent=30) == 29
 
 
-def test_費用がマイナスでも切り捨ては0の方向にする() -> None:
-    assert tax_shield(expense=-99, tax_rate_percent=30) == -29
-    assert tax_shield(expense=-1, tax_rate_percent=30) == 0
+def test_金額がマイナスでも切り捨ては0の方向にする() -> None:
+    assert tax_amount(amount=-99, tax_rate_percent=30) == -29
+    assert tax_amount(amount=-1, tax_rate_percent=30) == 0
 
 
 def test_売却損が1円でも手取りが売却価格を上回らない() -> None:
@@ -453,16 +453,16 @@ def test_帳簿価額より高く売ると利益の税金だけ手取りが減�
 
 @pytest.mark.parametrize("rate", [0, 100])
 def test_税率の両端は受け付ける(rate: int) -> None:
-    assert tax_shield(1_000, rate) == 10 * rate
+    assert tax_amount(1_000, rate) == 10 * rate
 
 
 @pytest.mark.parametrize("rate", [-1, 101])
 def test_範囲の外の税率の計算は受け付けない(rate: int) -> None:
     with pytest.raises(ValueError, match="税率"):
-        tax_shield(1_000, rate)
+        tax_amount(1_000, rate)
 ```
 
-税金は「金額 × 税率」の 1 つの計算なので、`tax_shield` を 1 つ作り、FCF と売却の手取りの両方で使います。
+税金は「金額 × 税率」の 1 つの計算なので、`tax_amount` を 1 つ作ります。FCF の税金と、売却の手取りの税金の両方で使い、費用に使うと節税額になります。
 
 営業損失や売却損のようにマイナスの金額でも、1 円未満は 0 の方向に切り捨てます。`//` はマイナスの数を小さい方（絶対値の大きい方）に丸めるので、**絶対値で計算してから、符号を戻します**。たとえば売却損が 1 円のとき、`//` のままだと節税額が −1 円になり、手取りが売却価格を上回ってしまいます。
 
@@ -473,15 +473,16 @@ def working_capital(receivables: int, inventory: int, payables: int) -> int:
     return receivables + inventory - payables
 
 
-def tax_shield(expense: int, tax_rate_percent: int) -> int:
-    """費用による節税額 = 費用 × 税率。1 円未満は 0 の方向に切り捨てる。
+def tax_amount(amount: int, tax_rate_percent: int) -> int:
+    """税額 = 金額 × 税率。1 円未満は 0 の方向に切り捨てる。
 
-    ほかに課税される利益が十分にあることが前提。費用がマイナスなら、節税額もマイナス。
+    金額がマイナスなら、税額もマイナス（税金が減る）。費用に使うと、節税額になる。
+    ほかに課税される利益が十分にあることが前提。
     """
     if not 0 <= tax_rate_percent <= 100:
         raise ValueError("税率は 0 以上 100 以下のパーセントで指定する")
-    amount = abs(expense) * tax_rate_percent // 100
-    return amount if expense >= 0 else -amount
+    tax = abs(amount) * tax_rate_percent // 100
+    return tax if amount >= 0 else -tax
 
 
 def fcf_from_operating_profit(
@@ -495,7 +496,7 @@ def fcf_from_operating_profit(
 
     営業利益 ×（1 − 税率）+ 減価償却費 − 運転資本の増加 − 設備投資。
     """
-    after_tax = operating_profit - tax_shield(operating_profit, tax_rate_percent)
+    after_tax = operating_profit - tax_amount(operating_profit, tax_rate_percent)
     return after_tax + depreciation - working_capital_increase - capital_expenditure
 
 
@@ -504,7 +505,7 @@ def after_tax_sale_proceeds(price: int, book_value: int, tax_rate_percent: int) 
 
     売却益には税金がかかり、売却損は税金を減らすと仮定する。
     """
-    return price - tax_shield(price - book_value, tax_rate_percent)
+    return price - tax_amount(price - book_value, tax_rate_percent)
 ```
 
 <!-- replay: run -->
@@ -516,7 +517,7 @@ def after_tax_sale_proceeds(price: int, book_value: int, tax_rate_percent: int) 
 
 ### Refactor
 
-投資であることの確認（`check_investment`）と、税金の計算（`tax_shield`）は、それぞれ 1 か所にまとまっています。章全体のテスト（図のテストを含む）は次のとおりです。
+投資であることの確認（`check_investment`）と、税金の計算（`tax_amount`）は、それぞれ 1 か所にまとまっています。章全体のテスト（図のテストを含む）は次のとおりです。
 
 ```bash
 uv run pytest test/chapter10
@@ -611,7 +612,7 @@ B: 内部収益率 30%、正味現在価値 181.8
     ```python
     def test_交互の解答() -> None:
         expense = straight_line_depreciation(900_000, 5)
-        assert (expense, tax_shield(expense, 30)) == (180_000, 54_000)
+        assert (expense, tax_amount(expense, 30)) == (180_000, 54_000)
     ```
 
 ### 到達の確認

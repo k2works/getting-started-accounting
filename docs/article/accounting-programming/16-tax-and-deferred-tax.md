@@ -22,7 +22,7 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-01T00:00:00Z }
 | 会計の題材 | 課税所得、税務調整、一時差異と永久差異、繰延税金資産・負債、法人税等調整額 |
 | 新しく使う Python | なし（引数のデフォルト値の復習） |
 | ファイル | `lib/chapter16/tax.py`、`lib/chapter16/plot.py`、`test/chapter16/` |
-| 前提 | [第 2 章](02-data-types-and-variables.md) の `income_tax`、[第 10 章](10-scipy-and-investment-appraisal.md) の `tax_shield` |
+| 前提 | [第 2 章](02-data-types-and-variables.md) の `income_tax`、[第 10 章](10-scipy-and-investment-appraisal.md) の `tax_amount` |
 
 | 言葉 | コードの名前 |
 | :--- | :--- |
@@ -146,7 +146,7 @@ def taxable_income(
 
 ### 繰延税金
 
-税率を掛けて切り捨てる計算は、第 10 章の `tax_shield` を使います。`tax_shield` は、マイナスの値でも 0 の方向に切り捨てます。`//` をそのまま使うと、マイナスの値は小さい方（絶対値の大きい方）に丸まるためです。
+税率を掛けて切り捨てる計算は、第 10 章の `tax_amount` を使います。`tax_amount` は、マイナスの値でも 0 の方向に切り捨てます。`//` をそのまま使うと、マイナスの値は小さい方（絶対値の大きい方）に丸まるためです。
 
 ```text
 >>> 199 * 30 // 100, -199 * 30 // 100
@@ -174,7 +174,7 @@ def test_繰延税金の端数は金額の小さい側に切り捨てる(differe
 
 <!-- replay: imports practice/chapter16/tax.py -->
 ```python
-from lib.chapter10.appraisal import tax_shield
+from lib.chapter10.appraisal import tax_amount
 ```
 
 <!-- replay: add practice/chapter16/tax.py -->
@@ -184,7 +184,7 @@ def deferred_tax(temporary_difference: int, tax_rate_percent: int) -> int:
 
     1 円未満は、金額の小さい側に切り捨てる。
     """
-    return tax_shield(temporary_difference, tax_rate_percent)
+    return tax_amount(temporary_difference, tax_rate_percent)
 ```
 
 <!-- replay: run -->
@@ -294,7 +294,7 @@ print(current, adjustment, total, f"{total / 1_000:.0%}")
 | 繰延税金資産と前払金 | 繰延税金資産は、将来の税金を減らせる見込みです |
 | 法定の税率と実際の負担 | 永久差異などで、利益に対する税金の割合は税率と一致しないことがあります |
 
-**プログラミングの注意**: 税率を掛けて 1 円未満を切り捨てる計算は、マイナスの数で確かめます。繰延税金負債のように、金額がマイナスになる場合でも、0 の方向に切り捨てます（第 10 章の `tax_shield`）。
+**プログラミングの注意**: 税率を掛けて 1 円未満を切り捨てる計算は、マイナスの数で確かめます。繰延税金負債のように、金額がマイナスになる場合でも、0 の方向に切り捨てます（第 10 章の `tax_amount`）。
 
 **このモデルが成り立たない場面**: 将来の税率が変わると、繰延税金の金額も変わります。回収できる見込みがない繰延税金資産は、計上できません。欠損金の繰越し、税額控除、地方税の計算、連結の税効果は扱っていません。
 
@@ -326,7 +326,7 @@ print(current, adjustment, total, f"{total / 1_000:.0%}")
             effective_tax_ratio(0, 0)
     ```
 
-    **多様**: 解消した 200 は、この期の損金になるので、課税所得は 800、当期の税金は 240 です。繰延税金資産 60 を取り崩すので、税金費用は 300 になります。
+    **多様**: 前の期に、会計では費用にして、税務では損金にしなかった 200 です（16.2 の貸倒引当金と同じ形）。この期に解消すると、会計では、もう費用になりません。しかし、税務では**この期の損金になる**ので、損金算入として 200 を引きます。課税所得は 1,000 − 200 = 800、当期の税金は 240 です。繰延税金資産 60 を取り崩すので、税金費用は 240 + 60 = 300 になります。
 
     ```python
     def test_多様の解答() -> None:

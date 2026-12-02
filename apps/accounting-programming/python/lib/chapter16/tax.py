@@ -1,6 +1,6 @@
 """課税所得と税効果会計の、学習用の簡略な計算。税率は仮定した値（パーセント）。"""
 
-from lib.chapter10.appraisal import tax_shield
+from lib.chapter10.appraisal import tax_amount
 
 
 def taxable_income(
@@ -26,7 +26,7 @@ def deferred_tax(temporary_difference: int, tax_rate_percent: int) -> int:
 
     1 円未満は、金額の小さい側に切り捨てる。
     """
-    return tax_shield(temporary_difference, tax_rate_percent)
+    return tax_amount(temporary_difference, tax_rate_percent)
 
 
 def tax_expense(

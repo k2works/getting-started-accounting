@@ -10,7 +10,7 @@ import pandas as pd
 
 from lib.chapter10.appraisal import (
     fcf_from_operating_profit,
-    tax_shield,
+    tax_amount,
     working_capital,
 )
 
@@ -207,7 +207,7 @@ def fcf_reconciliation(
         {
             "formula_fcf": formula,
             # 仮定した税金と、実際に払った税金の差
-            "tax_difference": tax_shield(operating, tax_rate_percent) - paid_taxes,
+            "tax_difference": tax_amount(operating, tax_rate_percent) - paid_taxes,
             "interest_dividend": int(
                 now["interest_dividend_income"] - now["interest_expense"]
             ),

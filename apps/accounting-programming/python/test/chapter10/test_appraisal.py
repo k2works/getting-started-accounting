@@ -9,7 +9,7 @@ from lib.chapter10.appraisal import (
     internal_rates,
     payback_period,
     profitability_index,
-    tax_shield,
+    tax_amount,
     working_capital,
 )
 
@@ -142,14 +142,14 @@ def test_運転資本が減ればフリーキャッシュフローは増える()
     assert fcf_from_operating_profit(1_000, 30, 0, -100, 0) == 800
 
 
-def test_節税額は費用に税率を掛けて1円未満を切り捨てる() -> None:
-    assert tax_shield(expense=200, tax_rate_percent=30) == 60
-    assert tax_shield(expense=99, tax_rate_percent=30) == 29
+def test_税額は金額に税率を掛けて1円未満を切り捨てる() -> None:
+    assert tax_amount(amount=200, tax_rate_percent=30) == 60
+    assert tax_amount(amount=99, tax_rate_percent=30) == 29
 
 
-def test_費用がマイナスでも切り捨ては0の方向にする() -> None:
-    assert tax_shield(expense=-99, tax_rate_percent=30) == -29
-    assert tax_shield(expense=-1, tax_rate_percent=30) == 0
+def test_金額がマイナスでも切り捨ては0の方向にする() -> None:
+    assert tax_amount(amount=-99, tax_rate_percent=30) == -29
+    assert tax_amount(amount=-1, tax_rate_percent=30) == 0
 
 
 def test_売却損が1円でも手取りが売却価格を上回らない() -> None:
@@ -174,13 +174,13 @@ def test_帳簿価額より高く売ると利益の税金だけ手取りが減�
 
 @pytest.mark.parametrize("rate", [0, 100])
 def test_税率の両端は受け付ける(rate: int) -> None:
-    assert tax_shield(1_000, rate) == 10 * rate
+    assert tax_amount(1_000, rate) == 10 * rate
 
 
 @pytest.mark.parametrize("rate", [-1, 101])
 def test_範囲の外の税率の計算は受け付けない(rate: int) -> None:
     with pytest.raises(ValueError, match="税率"):
-        tax_shield(1_000, rate)
+        tax_amount(1_000, rate)
 
 
 def test_支払いが何年も先に始まっても偽の内部収益率を返さない() -> None:

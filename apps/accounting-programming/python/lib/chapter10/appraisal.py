@@ -84,15 +84,16 @@ def working_capital(receivables: int, inventory: int, payables: int) -> int:
     return receivables + inventory - payables
 
 
-def tax_shield(expense: int, tax_rate_percent: int) -> int:
-    """費用による節税額 = 費用 × 税率。1 円未満は 0 の方向に切り捨てる。
+def tax_amount(amount: int, tax_rate_percent: int) -> int:
+    """税額 = 金額 × 税率。1 円未満は 0 の方向に切り捨てる。
 
-    ほかに課税される利益が十分にあることが前提。費用がマイナスなら、節税額もマイナス。
+    金額がマイナスなら、税額もマイナス（税金が減る）。費用に使うと、節税額になる。
+    ほかに課税される利益が十分にあることが前提。
     """
     if not 0 <= tax_rate_percent <= 100:
         raise ValueError("税率は 0 以上 100 以下のパーセントで指定する")
-    amount = abs(expense) * tax_rate_percent // 100
-    return amount if expense >= 0 else -amount
+    tax = abs(amount) * tax_rate_percent // 100
+    return tax if amount >= 0 else -tax
 
 
 def fcf_from_operating_profit(
@@ -106,7 +107,7 @@ def fcf_from_operating_profit(
 
     営業利益 ×（1 − 税率）+ 減価償却費 − 運転資本の増加 − 設備投資。
     """
-    after_tax = operating_profit - tax_shield(operating_profit, tax_rate_percent)
+    after_tax = operating_profit - tax_amount(operating_profit, tax_rate_percent)
     return after_tax + depreciation - working_capital_increase - capital_expenditure
 
 
@@ -115,4 +116,4 @@ def after_tax_sale_proceeds(price: int, book_value: int, tax_rate_percent: int) 
 
     売却益には税金がかかり、売却損は税金を減らすと仮定する。
     """
-    return price - tax_shield(price - book_value, tax_rate_percent)
+    return price - tax_amount(price - book_value, tax_rate_percent)
