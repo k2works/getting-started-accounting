@@ -192,6 +192,22 @@ def test_報告は総数と生き残りの一覧と等価のヒントを示す()
     assert "ヒント" in text
 
 
+def test_報告は時間切れを倒した数と分けて示し再実行を案内する() -> None:
+    mutant = Mutant("compare", 2, "x > 0 → x >= 0", "")
+    report = Report(total=5, timed_out=[Survivor("lib/chapter01/s.py", mutant)])
+    text = format_report(report)
+    assert "倒した: 4、時間切れ: 1" in text
+    assert "lib/chapter01/s.py:2 compare x > 0 → x >= 0" in text
+    assert "再実行" in text
+    assert report.timeouts == 1
+
+
+def test_時間切れがなければ再実行は案内しない() -> None:
+    text = format_report(Report(total=3))
+    assert "倒した: 3、時間切れ: 0" in text
+    assert "再実行" not in text
+
+
 # ---- run: 合成プロジェクトでの実行 ----
 
 SAMPLE = '''\
@@ -284,3 +300,30 @@ def test_変異の前からテストが落ちるなら止める(tmp_path: Path) 
     app = _project(tmp_path / "app", "def test_x() -> None:\n    assert False\n")
     with pytest.raises(MutationError):
         run(app, ["lib/chapter01/sample.py"], timeout=60)
+
+
+HANGING_TEST = (
+    WEAK_TEST
+    + """
+
+def test_変異で止まらなくなる() -> None:
+    import time
+
+    # 比較の変異（x >= 0）のときだけ、0 が True になって眠り続ける
+    if is_positive(0):
+        time.sleep(60)
+"""
+)
+
+
+def test_時間切れの変異は倒した数とは別に場所つきで報告される(tmp_path: Path) -> None:
+    app = _project(tmp_path / "app", HANGING_TEST)
+
+    report = run(app, ["lib/chapter01/sample.py"], timeout=5)
+
+    assert report.timeouts == 1
+    assert [(t.mutant.kind, t.mutant.line) for t in report.timed_out] == [
+        ("compare", 5)
+    ]
+    assert all(s.mutant.kind != "compare" for s in report.survivors)
+    assert "時間切れ: 1" in format_report(report)

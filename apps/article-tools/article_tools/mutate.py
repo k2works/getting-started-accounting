@@ -10,6 +10,7 @@
 既定では、対象と同じ章のテスト（`test/chapterNN`）だけを流す。
 `--tests` で、ディレクトリを指定し、`--all-tests` で、全テストを流す。
 生き残りがあっても、終了コードは 0（情報提供のため）。
+時間切れの変異は、倒した数に含めず、別に報告する。負荷が低い状態で再実行して確かめる。
 """
 
 import argparse
@@ -103,9 +104,14 @@ class Survivor:
 class Report:
     total: int
     survivors: list[Survivor] = field(default_factory=list)
-    timeouts: int = 0
+    # 時間切れの変異。倒した（テストが落ちた）とは数えない
+    timed_out: list[Survivor] = field(default_factory=list)
     seconds: float = 0.0
     workdir: Path | None = None
+
+    @property
+    def timeouts(self) -> int:
+        return len(self.timed_out)
 
 
 class MutationError(Exception):
@@ -344,7 +350,7 @@ def _copy_app(app_dir: Path) -> Path:
 
 
 def _passes(workdir: Path, test_dir: str, timeout: float) -> bool:
-    """テストが全部通れば True。時間切れは、変異を倒した（False）とみなす。"""
+    """テストが全部通れば True。時間切れは TimeoutExpired を投げる。"""
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
     command = [sys.executable, "-m", "pytest", test_dir, "-q", "-x"]
     command += ["-p", "no:cacheprovider"]
@@ -425,18 +431,20 @@ def _mutate_file(
     mutants = generate_mutants(original.decode("utf-8").replace("\r\n", "\n"))
     for index, mutant in enumerate(mutants, start=1):
         path.write_text(mutant.source, encoding="utf-8")
+        survived = timed_out = False
         try:
             survived = _passes(workdir, test_dir, timeout)
         except subprocess.TimeoutExpired:
-            survived = False
-            report.timeouts += 1
+            timed_out = True
         finally:
             path.write_bytes(original)
         report.total += 1
         if survived:
             report.survivors.append(Survivor(rel, mutant))
+        if timed_out:
+            report.timed_out.append(Survivor(rel, mutant))
         if progress is not None:
-            mark = "生き残り" if survived else "倒した"
+            mark = "生き残り" if survived else "時間切れ" if timed_out else "倒した"
             progress(f"[{index}/{len(mutants)}] {rel}:{mutant.line} {mark}")
 
 
@@ -444,11 +452,21 @@ def _mutate_file(
 
 
 def format_report(report: Report) -> str:
-    killed = report.total - len(report.survivors)
+    killed = report.total - len(report.survivors) - report.timeouts
     lines = [
-        f"変異: {report.total}（倒した: {killed}、うち時間切れ: {report.timeouts}）"
+        f"変異: {report.total}（倒した: {killed}、時間切れ: {report.timeouts}）"
         f"  生き残り: {len(report.survivors)}  所要: {report.seconds:.1f} 秒"
     ]
+    if report.timed_out:
+        lines.append("時間切れ（倒した数に含めない）:")
+        lines += [
+            f"  {t.file}:{t.mutant.line} {t.mutant.kind} {t.mutant.description}"
+            for t in report.timed_out
+        ]
+        lines.append(
+            "  無限ループになる変異なら、倒したことになる。負荷が高いだけの可能性も"
+            "あるので、負荷が低い状態で、`--timeout` を延ばして再実行する"
+        )
     if report.survivors:
         lines.append("生き残り:")
         lines += [
