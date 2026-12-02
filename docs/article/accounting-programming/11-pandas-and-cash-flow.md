@@ -29,6 +29,7 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-01T00:00:00Z }
 | 営業活動の CF（間接法・直接法） | `operating_cf_indirect`、`operating_cf_direct` |
 | 投資活動の CF、財務活動の CF | `investing_cf`、`financing_cf` |
 | CF 計算書、フリー・キャッシュ・フロー | `cash_flow_statement`、`free_cash_flow` |
+| 2 つの FCF の差の内訳 | `fcf_reconciliation`（練習問題で作る） |
 
 ## 11.2 この章のデータ
 
@@ -554,90 +555,20 @@ def free_cash_flow(data: pd.DataFrame, year: str) -> int:
 17 passed
 ```
 
-### 2 つの FCF の違いを分解する
+### 2 つの FCF の違い
 
-第 10 章の FCF は、営業利益に仮の税率を掛けて作りました。CF 計算書の FCF は、実際の受け払いです。差を内訳に分けて、**内訳を足すと計算書の金額になる**ことを、期と税率を変えて確かめます。
+第 10 章の FCF は、営業利益に仮の税率を掛けて作りました。CF 計算書の FCF は、実際の受け払いです。2 つの差は、次の内訳に分けられます（FY2、仮の税率 30%）。
 
+| 内訳 | 意味 | 金額 |
+| :--- | :--- | ---: |
+| `formula_fcf` | 第 10 章の式（営業利益から）の FCF | −3,850 |
+| `tax_difference` | 仮定した税金と、実際に払った税金の差 | +450 |
+| `interest_dividend` | 受取利息・配当 − 支払利息。営業利益には入らず、CF 計算書の営業活動には入る | −600 |
+| `asset_sales` | 固定資産の売却収入。CF 計算書の投資活動に入り、第 10 章の式には入らない | +1,500 |
+| `securities` | 有価証券の取得。同じく投資活動に入る | −1,000 |
+| `statement_fcf` | CF 計算書の営業活動 + 投資活動 | −3,500 |
 
-<!-- replay: add practice/chapter11/test_cash_flow.py -->
-```python
-def test_2つのフリーキャッシュフローの差を内訳に分ける() -> None:
-    assert cf.fcf_reconciliation(DATA, "FY2", tax_rate_percent=30).to_dict() == {
-        "formula_fcf": -3_850,
-        "tax_difference": 450,
-        "interest_dividend": -600,
-        "asset_sales": 1_500,
-        "securities": -1_000,
-        "statement_fcf": -3_500,
-    }
-
-
-@pytest.mark.parametrize("year", ["FY2", "FY3"])
-@pytest.mark.parametrize("rate", [0, 30, 45])
-def test_内訳を足すと計算書のフリーキャッシュフローになる(year: str, rate: int) -> None:
-    parts = cf.fcf_reconciliation(DATA, year, rate)
-    assert parts.iloc[:-1].sum() == parts["statement_fcf"]
-    assert parts["statement_fcf"] == cf.free_cash_flow(DATA, year)
-```
-
-第 10 章の関数を使うので、`import` を足します。
-
-<!-- replay: imports practice/chapter11/cash_flow.py -->
-```python
-from pathlib import Path
-
-import pandas as pd
-
-from lib.chapter10.appraisal import (
-    fcf_from_operating_profit,
-    tax_amount,
-    working_capital,
-)
-```
-
-<!-- replay: add practice/chapter11/cash_flow.py -->
-```python
-def fcf_reconciliation(
-    data: pd.DataFrame, year: str, tax_rate_percent: int
-) -> pd.Series:
-    """営業利益から求めた FCF と、計算書から求めた FCF の差を内訳に分ける。"""
-    d = with_totals(data)
-    now, before = d[year], d[previous_year(data, year)]
-    increase = working_capital(
-        int(now["receivables"]), int(now["inventories"]), int(now["payables"])
-    ) - working_capital(
-        int(before["receivables"]),
-        int(before["inventories"]),
-        int(before["payables"]),
-    )
-    operating = int(now["operating_profit"])
-    formula = fcf_from_operating_profit(
-        operating,
-        tax_rate_percent,
-        int(now["depreciation"]),
-        increase,
-        int(now["acquisition_tangible"]),
-    )
-    paid_taxes = -_cash_after_subtotal(data, year)["income_taxes_paid"]
-    return pd.Series(
-        {
-            "formula_fcf": formula,
-            # 仮定した税金と、実際に払った税金の差
-            "tax_difference": tax_amount(operating, tax_rate_percent) - paid_taxes,
-            "interest_dividend": int(
-                now["interest_dividend_income"] - now["interest_expense"]
-            ),
-            "asset_sales": int(now["proceeds_sale_tangible"]),
-            "securities": -int(now["acquisition_securities"]),
-            "statement_fcf": free_cash_flow(data, year),
-        }
-    )
-```
-
-<!-- replay: run -->
-```text
-24 passed
-```
+内訳を足すと、−3,850 + 450 − 600 + 1,500 − 1,000 = −3,500 で、CF 計算書の FCF になります。この内訳を作る関数 `fcf_reconciliation` は、練習問題（発展）で作ります。完成形と、期と税率を変えても内訳の合計が一致することのテストは、`lib/chapter11/cash_flow.py` と `test/chapter11/test_cash_flow.py` にあります。
 
 ### Refactor
 
@@ -712,6 +643,7 @@ statement_fcf: -3,500
 | 生成 | 営業 CF の合計を当期純利益で割った値を返す関数 `cash_conversion` を、テストから書いてください（`with_totals` を使います） |
 | 多様 | FY3 の営業活動の CF の小計と合計を、貸借対照表の増減から手で計算してから確かめてください |
 | 交互 | 第 10 章の復習です。FY2 の固定資産の売却は、手取り 1,500、売却益 500 でした。帳簿価額はいくらで、税率 30% のとき `after_tax_sale_proceeds` はいくらですか |
+| 発展 | 上の内訳の表を作る関数 `fcf_reconciliation(data, year, tax_rate_percent)` を、テストから書いてください。期（FY2・FY3）と税率（0・30・45）を変えても、内訳の合計が `free_cash_flow` と一致することを確かめます |
 
 ??? note "解答（先に自分で取り組んでから、開いてください）"
 
@@ -743,6 +675,8 @@ statement_fcf: -3,500
     def test_交互の解答() -> None:
         assert after_tax_sale_proceeds(1_500, 1_000, 30) == 1_350
     ```
+
+    **発展**: 完成形は `lib/chapter11/cash_flow.py` の `fcf_reconciliation` です（テストは `test/chapter11/test_cash_flow.py`）。まず、FY2・税率 30% の内訳の表の値をテストにします。次に、期と税率を変えて、内訳の合計が `free_cash_flow` と一致することを確かめます。実装では、第 10 章の `fcf_from_operating_profit`・`tax_amount`・`working_capital` を使います。
 
 ## 11.8 振り返り
 
