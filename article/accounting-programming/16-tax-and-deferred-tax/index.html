@@ -4905,7 +4905,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">前提</td>
-<td style="text-align: left;"><a href="../02-data-types-and-variables/">第 2 章</a> の <code>income_tax</code>、<a href="../10-scipy-and-investment-appraisal/">第 10 章</a> の <code>tax_shield</code></td>
+<td style="text-align: left;"><a href="../02-data-types-and-variables/">第 2 章</a> の <code>income_tax</code>、<a href="../10-scipy-and-investment-appraisal/">第 10 章</a> の <code>tax_amount</code></td>
 </tr>
 </tbody>
 </table>
@@ -5069,7 +5069,7 @@
 <div class="highlight"><pre><span></span><code>3 passed
 </code></pre></div>
 <h3 id="_3">繰延税金<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<p>税率を掛けて切り捨てる計算は、第 10 章の <code>tax_shield</code> を使います。マイナスの値をそのまま切り捨てると、<code>//</code> は小さい方（絶対値の大きい方）に丸めるので、<strong>絶対値で計算してから、符号を戻します</strong>。</p>
+<p>税率を掛けて切り捨てる計算は、第 10 章の <code>tax_amount</code> を使います。<code>tax_amount</code> は、マイナスの値でも 0 の方向に切り捨てます。<code>//</code> をそのまま使うと、マイナスの値は小さい方（絶対値の大きい方）に丸まるためです。</p>
 <div class="highlight"><pre><span></span><code>&gt;&gt;&gt; 199 * 30 // 100, -199 * 30 // 100
 (59, -60)
 </code></pre></div>
@@ -5089,7 +5089,7 @@
     <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">deferred_tax</span><span class="p">(</span><span class="n">difference</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span> <span class="o">==</span> <span class="mi">59</span>
 </code></pre></div>
 <!-- replay: imports practice/chapter16/tax.py -->
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter10.appraisal</span><span class="w"> </span><span class="kn">import</span> <span class="n">tax_shield</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter10.appraisal</span><span class="w"> </span><span class="kn">import</span> <span class="n">tax_amount</span>
 </code></pre></div>
 <!-- replay: add practice/chapter16/tax.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">deferred_tax</span><span class="p">(</span><span class="n">temporary_difference</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -5097,8 +5097,7 @@
 
 <span class="sd">    1 円未満は、金額の小さい側に切り捨てる。</span>
 <span class="sd">    """</span>
-    <span class="n">amount</span> <span class="o">=</span> <span class="n">tax_shield</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">temporary_difference</span><span class="p">),</span> <span class="n">tax_rate_percent</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">amount</span> <span class="k">if</span> <span class="n">temporary_difference</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="n">amount</span>
+    <span class="k">return</span> <span class="n">tax_amount</span><span class="p">(</span><span class="n">temporary_difference</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">)</span>
 </code></pre></div>
 <!-- replay: run -->
 <div class="highlight"><pre><span></span><code>8 passed
@@ -5175,7 +5174,6 @@
 <ol>
 <li><strong>会計の利益と課税所得は、別の数</strong></li>
 <li><strong>一時差異は税効果で調整し、永久差異は残る</strong></li>
-<li><strong>切り捨ての向きは、マイナスの数で確かめる</strong></li>
 </ol>
 <table>
 <thead>
@@ -5199,6 +5197,7 @@
 </tr>
 </tbody>
 </table>
+<p><strong>プログラミングの注意</strong>: 税率を掛けて 1 円未満を切り捨てる計算は、マイナスの数で確かめます。繰延税金負債のように、金額がマイナスになる場合でも、0 の方向に切り捨てます（第 10 章の <code>tax_amount</code>）。</p>
 <p><strong>このモデルが成り立たない場面</strong>: 将来の税率が変わると、繰延税金の金額も変わります。回収できる見込みがない繰延税金資産は、計上できません。欠損金の繰越し、税額控除、地方税の計算、連結の税効果は扱っていません。</p>
 <h2 id="166">16.6 練習問題<a class="headerlink" href="#166" title="Permanent link">&para;</a></h2>
 <table>
@@ -5223,7 +5222,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">交互</td>
-<td style="text-align: left;">第 12 章の復習です。税引前利益 9,400、税金費用 2,700 のとき、税負担率はおよそ何 % ですか</td>
+<td style="text-align: left;">第 11 章の共通データ（FY2）の復習です。税引前当期純利益は 9,400、当期純利益は 6,700 でした。差の税金費用から、税負担率はおよそ何 % ですか</td>
 </tr>
 </tbody>
 </table>
@@ -5242,13 +5241,13 @@
     <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
         <span class="n">effective_tax_ratio</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>多様</strong>: 解消した 200 は、この期の損金になるので、課税所得は 800、当期の税金は 240 です。繰延税金資産 60 を取り崩すので、税金費用は 300 になります。</p>
+<p><strong>多様</strong>: 前の期に、会計では費用にして、税務では損金にしなかった 200 です（16.2 の貸倒引当金と同じ形）。この期に解消すると、会計では、もう費用になりません。しかし、税務では<strong>この期の損金になる</strong>ので、損金算入として 200 を引きます。課税所得は 1,000 − 200 = 800、当期の税金は 240 です。繰延税金資産 60 を取り崩すので、税金費用は 240 + 60 = 300 になります。</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_多様の解答</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">taxable</span> <span class="o">=</span> <span class="n">taxable_income</span><span class="p">(</span><span class="mi">1_000</span><span class="p">,</span> <span class="n">deductible_only_expenses</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
     <span class="n">current</span> <span class="o">=</span> <span class="n">income_tax</span><span class="p">(</span><span class="n">taxable</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">tax_expense</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="n">deferred_tax</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>交互</strong>: 2,700 ÷ 9,400 ≒ 28.7% です。</p>
+<p><strong>交互</strong>: 税金費用は 9,400 − 6,700 = 2,700 です。2,700 ÷ 9,400 ≒ 28.7% です。</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_交互の解答</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">assert</span> <span class="mi">2_700</span> <span class="o">/</span> <span class="mi">9_400</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">0.287</span><span class="p">,</span> <span class="nb">abs</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
 </code></pre></div>

@@ -5029,8 +5029,8 @@
 <td style="text-align: left;">貸借対照表の等式</td>
 </tr>
 <tr>
-<td style="text-align: left;">使う Python の機能</td>
-<td style="text-align: left;">関数、型ヒント、<code>if</code>、例外</td>
+<td style="text-align: left;">新しく使う Python</td>
+<td style="text-align: left;">pytest（<code>def test_…</code> と <code>assert</code>）。関数、型ヒント、<code>if</code>、例外は、読み方の紹介だけです（1.5 の表。詳しくは第 2・4・5・6 章）</td>
 </tr>
 <tr>
 <td style="text-align: left;">完成形</td>
@@ -5376,7 +5376,7 @@
 <div class="highlight"><pre><span></span><code>2 passed
 </code></pre></div>
 <p>このテストは、実装を変えなくても通ります。式がそのまま使えるからです。このようなテストも、「マイナスになってよい」という仕様の記録として残します。</p>
-<p>次に、おかしな入力を考えます。この章では、資産と負債の合計は 0 円以上と決めます。ファイルの 1 行目に <code>import pytest</code> を足し、末尾に次のテストを書き足します。</p>
+<p>次に、おかしな入力を考えます。この章では、資産と負債の合計は 0 円以上と決めます。ファイルの 1 行目に <code>import pytest</code> を足し、<code>from</code> の行との間は 1 行空けます（完成形と同じ形です）。末尾に次のテストを書き足します。</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_負の金額は受け付けない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"0 円以上"</span><span class="p">):</span>
         <span class="n">net_assets</span><span class="p">(</span><span class="n">assets</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">liabilities</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>

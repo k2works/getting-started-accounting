@@ -5172,6 +5172,7 @@
 </code></pre></div>
 <p>コンピューターは、小数を 2 進数で近似して持つので、わずかな誤差が出ます。この値を <code>int</code> にすると、小数点以下が切り捨てられて、29 円のはずが 1 円ずれます。そこで、税率は<strong>整数のパーセント</strong>で受け取り、整数のまま <code>* 29 // 100</code> と計算します。テストを先に書きます。</p>
 <p><code>pytest.mark.parametrize</code> は、値を変えて同じテストを繰り返す書き方です。下の例では、1 つの関数が、2 件のテストになります。</p>
+<p>1 行目からの <code>import</code> を、次のように書き換えます。<code>import pytest</code> を足し、<code>from</code> の行との間は 1 行空けます。</p>
 <!-- replay: imports practice/chapter02/test_income_statement.py -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 

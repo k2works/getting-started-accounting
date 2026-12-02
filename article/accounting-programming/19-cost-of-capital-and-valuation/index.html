@@ -4927,6 +4927,7 @@
 <p>第 9 章の割引率はどこから来るのでしょうか。お金を出した人が求める収益率（<strong>資本コスト</strong>）を求め、それで将来の現金を割り引いて、会社と株式の価値を計算します。新しい Python の道具はありません。これまでの章を組み合わせる、まとめの章の 1 つです。</p>
 <p><img alt="配当割引モデル" src="../images/ch19-dividend-discount.png" /></p>
 <p>図の読み方です。横軸が配当の成長率、縦軸が理論株価です。成長率が株主資本コストに近づくと、株価は急に大きくなります。黒い丸は、選んだ成長率です。図は、仮の値の例です。</p>
+<p>記号の意味は、<a href="../how-to-read/#symbols">この記事の読み方</a> で確認できます。この章は、率を<strong>小数</strong>（0.08 は 8%、税率 0.3 は 30%）で受け取ります。第 2・10・16 章の税率（整数のパーセント。30 は 30%）とは違うので、注意してください。</p>
 <table>
 <thead>
 <tr>
@@ -5053,7 +5054,6 @@
 </tr>
 </tbody>
 </table>
-<p>この章の DCF の企業価値には、事業に使っていない資産（余分な現金や有価証券など）を含めていません。含める場合は、別に足します。</p>
 <h3 id="mm">MM 理論<a class="headerlink" href="#mm" title="Permanent link">&para;</a></h3>
 <p>モジリアーニとミラーの <strong>MM 理論</strong>は、税金などの摩擦がない世界では、<strong>資本の構成（負債と株式の割合）は企業価値を変えない</strong>とします。法人税があると、支払利息の節税の分だけ、負債を使う会社の価値が大きくなります。負債が一定で永久に続く場合、増える分は「<strong>税率 × 負債</strong>」です。毎年の現金の増加は「支払利息 × 税率」です。</p>
 <p>実際には、負債を増やすと倒産の可能性などの費用も増えるので、節税の利点との釣り合いで、ちょうどよい構成（<strong>最適資本構成</strong>）がある、と考えます。</p>
@@ -5061,6 +5061,7 @@
 <p class="admonition-title">理論と仮定の値です</p>
 <p>この章の式は、多くの仮定の上の理論です。税率は仮の値です。実際の企業の評価や投資の判断を示すものではありません。</p>
 </div>
+<p>この章の式と用語は、一般的な理論を学習用に簡単にしたものです。WACC の重み（時価か簿価か）、永久還元と配当割引モデルの前提、MM 理論の節税効果の前提、サステナブル成長率の前提は、外部の一次情報とは照合していません。</p>
 <h2 id="194">19.4 プログラミング<a class="headerlink" href="#194" title="Permanent link">&para;</a></h2>
 <h3 id="red-green">Red と Green: 資本コスト<a class="headerlink" href="#red-green" title="Permanent link">&para;</a></h3>
 <p><code>practice/chapter19/</code> を作り、<code>test_valuation.py</code> を書きます。</p>
@@ -5105,10 +5106,15 @@
 <div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter19.valuation'
 </code></pre></div>
 <!-- replay: add practice/chapter19/valuation.py -->
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">after_tax_cost_of_debt</span><span class="p">(</span><span class="n">interest_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tax_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""税引後の負債コスト = 利子率 ×（1 − 税率）。"""</span>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">_check_tax_rate</span><span class="p">(</span><span class="n">tax_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""税率は小数（0.3 は 30%）。第 2・10・16 章の整数のパーセントとは違う。"""</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">tax_rate</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"税率は 0 以上 1 以下にする"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">after_tax_cost_of_debt</span><span class="p">(</span><span class="n">interest_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tax_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""税引後の負債コスト = 利子率 ×（1 − 税率）。"""</span>
+    <span class="n">_check_tax_rate</span><span class="p">(</span><span class="n">tax_rate</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">interest_rate</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">tax_rate</span><span class="p">)</span>
 
 
@@ -5271,6 +5277,15 @@
 </code></pre></div>
 <h3 id="mm-wacc">MM 理論と WACC を突き合わせる<a class="headerlink" href="#mm-wacc" title="Permanent link">&para;</a></h3>
 <p>最後のテストは、この章で一番大切なテストです。MM 理論の企業価値と、<strong>MM 理論の株主資本コストを使った WACC で割り引いた価値</strong>は、同じになるはずです。別々に作った式が一致すれば、どちらも正しく書けている根拠になります。</p>
+<p>テストに出てくる式と仮定を、先に確かめます。</p>
+<p><strong>MM 理論の株主資本コスト</strong>です。負債のない会社の株主資本コストを <code>r_U</code>、負債コストを <code>r_D</code>、株主資本を <code>E</code>、負債を <code>D</code>、税率を <code>t</code> とします。</p>
+<div class="arithmatex">\[r_E = r_U + (r_U - r_D)(1 - t)\,\frac{D}{E}\]</div>
+<ul>
+<li>負債が株主資本に比べて多い（<code>D/E</code> が大きい）ほど、株主が負うリスクが増えるので、株主の求める収益率 <code>r_E</code> は上がります</li>
+<li><code>(r_U - r_D)</code> は、リスクのある事業の収益率と、低い負債コストの差です。税がない（<code>t = 0</code>）ときは、この差に <code>D/E</code> を掛けた分だけ上がります</li>
+<li>法人税があると、負債の節税の分、上がり方が <code>(1 - t)</code> 倍に小さくなります</li>
+</ul>
+<p><strong>テストの現金の流れ</strong>は、「営業利益 ×（1 − 税率）」です。<strong>支払利息の節税の分は含めません</strong>。節税の分は、WACC の中の税引後の負債コスト（利子率 ×（1 − 税率））に、すでに入っているからです。現金の流れにも含めると、二重に数えてしまいます。また、営業利益も負債も、<strong>永久に一定</strong>と仮定します。この 2 つの仮定がそろうと、WACC で割り引いた価値は、MM 理論の企業価値と一致します。</p>
 <!-- replay: imports practice/chapter19/test_valuation.py -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 
@@ -5307,6 +5322,14 @@
         <span class="n">mm_cost_of_equity</span><span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 
 
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"rate"</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_範囲の外の税率のMM理論は受け付けない</span><span class="p">(</span><span class="n">rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"税率"</span><span class="p">):</span>
+        <span class="n">mm_value</span><span class="p">(</span><span class="mi">1_000</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="n">tax_rate</span><span class="o">=</span><span class="n">rate</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"税率"</span><span class="p">):</span>
+        <span class="n">mm_cost_of_equity</span><span class="p">(</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="n">tax_rate</span><span class="o">=</span><span class="n">rate</span><span class="p">)</span>
+
+
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">((</span><span class="s2">"debt"</span><span class="p">,</span> <span class="s2">"tax_rate"</span><span class="p">),</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">),</span> <span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_MM理論とWACCは同じ企業価値になる</span><span class="p">(</span><span class="n">debt</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">tax_rate</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="c1"># 負債も営業利益も、永久に一定と仮定する</span>
@@ -5325,6 +5348,7 @@
 
 <span class="sd">    負債が一定で永久に続き、節税を使える利益があり、倒産の費用がないと仮定する。</span>
 <span class="sd">    """</span>
+    <span class="n">_check_tax_rate</span><span class="p">(</span><span class="n">tax_rate</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">unlevered_value</span> <span class="o">+</span> <span class="n">tax_rate</span> <span class="o">*</span> <span class="n">debt</span>
 
 
@@ -5338,12 +5362,13 @@
 <span class="w">    </span><span class="sd">"""MM 理論の株主資本コスト。負債の割合が高いほど大きくなる。"""</span>
     <span class="k">if</span> <span class="n">equity</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"株主資本は 0 より大きくする"</span><span class="p">)</span>
+    <span class="n">_check_tax_rate</span><span class="p">(</span><span class="n">tax_rate</span><span class="p">)</span>
     <span class="n">spread</span> <span class="o">=</span> <span class="n">unlevered_cost</span> <span class="o">-</span> <span class="n">cost_of_debt</span>
     <span class="k">return</span> <span class="n">unlevered_cost</span> <span class="o">+</span> <span class="n">spread</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">tax_rate</span><span class="p">)</span> <span class="o">*</span> <span class="n">debt</span> <span class="o">/</span> <span class="n">equity</span>
 </code></pre></div>
 <p>負債を増やすと、負債コストは低いのに、<strong>株主資本コストが上がります</strong>。税がない場合は、この 2 つがちょうど打ち消し合って、WACC は変わりません。</p>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>34 passed
+<div class="highlight"><pre><span></span><code>36 passed
 </code></pre></div>
 <h3 id="wacc">架空の会社の WACC<a class="headerlink" href="#wacc" title="Permanent link">&para;</a></h3>
 <p>第 11 章の共通データに当てはめます。<strong>どの値を時価とみなすか</strong>は、仮定として関数の説明に書きます。</p>
@@ -5370,6 +5395,13 @@
     <span class="n">debt</span> <span class="o">=</span> <span class="mi">9_500</span> <span class="o">+</span> <span class="mi">24_000</span>
     <span class="n">debt_cost</span> <span class="o">=</span> <span class="mi">1_100</span> <span class="o">/</span> <span class="n">debt</span>
     <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="n">wacc</span><span class="p">(</span><span class="n">market_equity</span><span class="p">,</span> <span class="n">debt</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="n">debt_cost</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_借入金がない会社の負債の利子率は求められない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">load_company</span><span class="p">()</span>
+    <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="s2">"short_term_loans"</span><span class="p">,</span> <span class="s2">"long_term_loans"</span><span class="p">],</span> <span class="s2">"FY3"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"借入金"</span><span class="p">):</span>
+        <span class="n">company_wacc</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">,</span> <span class="n">cost_of_equity</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span> <span class="n">tax_rate</span><span class="o">=</span><span class="mf">0.30</span><span class="p">)</span>
 </code></pre></div>
 <!-- replay: imports practice/chapter19/valuation.py -->
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
@@ -5385,21 +5417,24 @@
 <span class="w">    </span><span class="sd">"""架空の会社の WACC。</span>
 
 <span class="sd">    株主資本は株式の時価、負債は借入金の帳簿の金額とし、</span>
-<span class="sd">    負債の利子率は「支払利息 ÷ 期末の借入金」と仮定する。</span>
+<span class="sd">    負債の利子率は「支払利息 ÷ 期末の借入金」と仮定する。借入金が 0 なら求められない。</span>
 <span class="sd">    """</span>
     <span class="n">d</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">year</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+    <span class="c1"># 株価（円）× 株数（千株）= 千円。借入金と同じ単位になる</span>
     <span class="n">equity</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"share_price_yen"</span><span class="p">]</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="s2">"shares_thousand"</span><span class="p">]</span>
     <span class="n">debt</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"short_term_loans"</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s2">"long_term_loans"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">debt</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"借入金が 0 の会社は、負債の利子率を求められない"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">wacc</span><span class="p">(</span><span class="n">equity</span><span class="p">,</span> <span class="n">debt</span><span class="p">,</span> <span class="n">cost_of_equity</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s2">"interest_expense"</span><span class="p">]</span> <span class="o">/</span> <span class="n">debt</span><span class="p">,</span> <span class="n">tax_rate</span><span class="p">)</span>
 </code></pre></div>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>35 passed
+<div class="highlight"><pre><span></span><code>38 passed
 </code></pre></div>
 <h3 id="refactor">Refactor<a class="headerlink" href="#refactor" title="Permanent link">&para;</a></h3>
 <p>永久に続く現金の価値の式は <code>perpetuity_value</code> の 1 か所にあり、DCF の継続価値と配当割引モデルで使います。章全体のテスト（図のテストを含む）は次のとおりです。図の関数は、割引率が成長率以下の組み合わせでは、「計算できない」と表示します。テストは、スライダーのすべての組み合わせで確かめます。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter19
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>38 passed
+<div class="highlight"><pre><span></span><code>41 passed
 </code></pre></div>
 <h3 id="_5">予想の答え合わせ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p><code>practice/chapter19/answer.py</code> に保存して、<code>uv run python -m practice.chapter19.answer</code> で実行します。</p>
@@ -5492,7 +5527,7 @@
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_多様の解答</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">perpetuity_value</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span> <span class="o">/</span> <span class="mi">800</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">800</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>交互</strong>: 株主資本コストは 7% で、WACC は 0.6 × 7% + 0.4 × 2.1% = 5.04% です。</p>
+<p><strong>交互</strong>: 株主資本コストは 7% で、WACC は 0.6 × 7% + 0.4 × 2.1% = 5.04% です。CAPM の式は、第 18 章の <code>capm_return</code>（<code>from lib.chapter18.portfolio import capm_return</code>）を使います。</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_交互の解答</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">cost</span> <span class="o">=</span> <span class="n">capm_return</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">cost</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">0.07</span><span class="p">)</span>

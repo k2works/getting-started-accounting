@@ -4900,6 +4900,7 @@
 <p>投資を評価する方法は、正味現在価値法のほかにもあります。それぞれの方法を関数にして、<strong>どこで答えが食い違うか</strong>を確かめます。後半では、投資の評価に使う現金の流れの作り方を学びます。</p>
 <p><img alt="内部収益率" src="../images/ch10-internal-rates.png" /></p>
 <p>図の読み方です。横軸は割引率、縦軸は正味現在価値です。曲線が 0 の線と交わる割引率（丸い点）が、<strong>内部収益率</strong>（IRR: Internal Rate of Return）です。タイトルに、図の範囲で見つかった数が出ます。</p>
+<p>記号の意味は、<a href="../how-to-read/#symbols">この記事の読み方</a> で確認できます。</p>
 <table>
 <thead>
 <tr>
@@ -5131,6 +5132,12 @@
     <span class="k">assert</span> <span class="n">accounting_rate_of_return</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">test_投資額も利益と同じく小数を受け付ける</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">accounting_rate_of_return</span><span class="p">([</span><span class="mf">100.5</span><span class="p">,</span> <span class="mf">200.5</span><span class="p">],</span> <span class="n">investment</span><span class="o">=</span><span class="mf">1_000.5</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">150.5</span> <span class="o">/</span> <span class="mf">1_000.5</span><span class="p">)</span>
+    <span class="p">)</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">test_収益性指数は受け取りの現在価値を投資額で割る</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">profitability_index</span><span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">1_000</span><span class="p">,</span> <span class="mi">1_000</span><span class="p">,</span> <span class="mi">1_000</span><span class="p">])</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">1.44</span><span class="p">)</span>
 
@@ -5151,7 +5158,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter09.time_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">net_present_value</span>
 </code></pre></div>
 <!-- replay: add practice/chapter10/appraisal.py -->
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">accounting_rate_of_return</span><span class="p">(</span><span class="n">profits</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">investment</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">accounting_rate_of_return</span><span class="p">(</span><span class="n">profits</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">investment</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""会計上の投資利益率 = 平均の利益 ÷ 最初の投資額。"""</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">profits</span> <span class="ow">or</span> <span class="n">investment</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"利益が 1 つ以上と、1 円以上の投資額が必要"</span><span class="p">)</span>
@@ -5165,7 +5172,7 @@
     <span class="k">return</span> <span class="p">(</span><span class="n">net_present_value</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="n">cash_flows</span><span class="p">)</span> <span class="o">+</span> <span class="n">investment</span><span class="p">)</span> <span class="o">/</span> <span class="n">investment</span>
 </code></pre></div>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>16 passed
+<div class="highlight"><pre><span></span><code>17 passed
 </code></pre></div>
 <h3 id="scipy">SciPy で方程式の解を求める<a class="headerlink" href="#scipy" title="Permanent link">&para;</a></h3>
 <p>内部収益率は、「正味現在価値 = 0」という方程式の解です。<strong>SciPy</strong> は、科学技術の計算のライブラリで、<code>brentq</code> は、<strong>値の符号が逆の 2 点の間</strong>にある解を求めます。</p>
@@ -5209,6 +5216,12 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_内部収益率がなければ空</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">internal_rates</span><span class="p">(</span><span class="n">NO_ROOT</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_隣り合う刻みに解が2つあっても両方を見つける</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># 解は約 10.04% と 10.16%。0.1% の刻みの、隣り合う 2 つの区間に 1 つずつある</span>
+    <span class="n">flows</span> <span class="o">=</span> <span class="p">[</span><span class="mi">824_946</span><span class="p">,</span> <span class="o">-</span><span class="mi">1_816_531</span><span class="p">,</span> <span class="mi">1_000_000</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">internal_rates</span><span class="p">(</span><span class="n">flows</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">([</span><span class="mf">0.1004</span><span class="p">,</span> <span class="mf">0.1016</span><span class="p">],</span> <span class="nb">abs</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"flows"</span><span class="p">,</span> <span class="p">[[],</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">200</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
@@ -5304,7 +5317,7 @@
 <li>解が 1 つでないときは、<code>internal_rate_of_return</code> はエラーにします。<strong>黙って 1 つを返さない</strong>ことが大切です</li>
 </ul>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>32 passed
+<div class="highlight"><pre><span></span><code>34 passed
 </code></pre></div>
 <p>この探し方には限界があります。−90% から 1000% の外の解は探しません。また、0.1% の刻みの中に解が 2 つある場合や、0 に接するだけの解は、見落とすことがあります。</p>
 <h3 id="_3">フリー・キャッシュ・フローと節税の効果<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
@@ -5320,7 +5333,7 @@
     <span class="n">internal_rates</span><span class="p">,</span>
     <span class="n">payback_period</span><span class="p">,</span>
     <span class="n">profitability_index</span><span class="p">,</span>
-    <span class="n">tax_shield</span><span class="p">,</span>
+    <span class="n">tax_amount</span><span class="p">,</span>
     <span class="n">working_capital</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -5346,9 +5359,24 @@
     <span class="k">assert</span> <span class="n">fcf_from_operating_profit</span><span class="p">(</span><span class="mi">1_000</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">800</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">test_節税額は費用に税率を掛けて1円未満を切り捨てる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">tax_shield</span><span class="p">(</span><span class="n">expense</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">60</span>
-    <span class="k">assert</span> <span class="n">tax_shield</span><span class="p">(</span><span class="n">expense</span><span class="o">=</span><span class="mi">99</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">29</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_税額は金額に税率を掛けて1円未満を切り捨てる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">tax_amount</span><span class="p">(</span><span class="n">amount</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">60</span>
+    <span class="k">assert</span> <span class="n">tax_amount</span><span class="p">(</span><span class="n">amount</span><span class="o">=</span><span class="mi">99</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">29</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_金額がマイナスでも切り捨ては0の方向にする</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">tax_amount</span><span class="p">(</span><span class="n">amount</span><span class="o">=-</span><span class="mi">99</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="o">-</span><span class="mi">29</span>
+    <span class="k">assert</span> <span class="n">tax_amount</span><span class="p">(</span><span class="n">amount</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_売却損が1円でも手取りが売却価格を上回らない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="p">(</span>
+        <span class="n">after_tax_sale_proceeds</span><span class="p">(</span><span class="n">price</span><span class="o">=</span><span class="mi">999</span><span class="p">,</span> <span class="n">book_value</span><span class="o">=</span><span class="mi">1_000</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">999</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_営業利益がマイナスで端数が出ても税金は0の方向に切り捨てる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">fcf_from_operating_profit</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_帳簿価額より安く売ると損失の節税分だけ手取りが増える</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -5363,29 +5391,32 @@
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"rate"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_税率の両端は受け付ける</span><span class="p">(</span><span class="n">rate</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">tax_shield</span><span class="p">(</span><span class="mi">1_000</span><span class="p">,</span> <span class="n">rate</span><span class="p">)</span> <span class="o">==</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">rate</span>
+    <span class="k">assert</span> <span class="n">tax_amount</span><span class="p">(</span><span class="mi">1_000</span><span class="p">,</span> <span class="n">rate</span><span class="p">)</span> <span class="o">==</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">rate</span>
 
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"rate"</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_範囲の外の税率の計算は受け付けない</span><span class="p">(</span><span class="n">rate</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"税率"</span><span class="p">):</span>
-        <span class="n">tax_shield</span><span class="p">(</span><span class="mi">1_000</span><span class="p">,</span> <span class="n">rate</span><span class="p">)</span>
+        <span class="n">tax_amount</span><span class="p">(</span><span class="mi">1_000</span><span class="p">,</span> <span class="n">rate</span><span class="p">)</span>
 </code></pre></div>
-<p>税金は「金額 × 税率」の 1 つの計算なので、<code>tax_shield</code> を 1 つ作り、FCF と売却の手取りの両方で使います。</p>
+<p>税金は「金額 × 税率」の 1 つの計算なので、<code>tax_amount</code> を 1 つ作ります。FCF の税金と、売却の手取りの税金の両方で使い、費用に使うと節税額になります。</p>
+<p>営業損失や売却損のようにマイナスの金額でも、1 円未満は 0 の方向に切り捨てます。<code>//</code> はマイナスの数を小さい方（絶対値の大きい方）に丸めるので、<strong>絶対値で計算してから、符号を戻します</strong>。たとえば売却損が 1 円のとき、<code>//</code> のままだと節税額が −1 円になり、手取りが売却価格を上回ってしまいます。</p>
 <!-- replay: add practice/chapter10/appraisal.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">working_capital</span><span class="p">(</span><span class="n">receivables</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">inventory</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">payables</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""運転資本 = 売上債権 + 棚卸資産 − 仕入債務。"""</span>
     <span class="k">return</span> <span class="n">receivables</span> <span class="o">+</span> <span class="n">inventory</span> <span class="o">-</span> <span class="n">payables</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">tax_shield</span><span class="p">(</span><span class="n">expense</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""費用による節税額 = 費用 × 税率。1 円未満は切り捨てる。</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tax_amount</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""税額 = 金額 × 税率。1 円未満は 0 の方向に切り捨てる。</span>
 
+<span class="sd">    金額がマイナスなら、税額もマイナス（税金が減る）。費用に使うと、節税額になる。</span>
 <span class="sd">    ほかに課税される利益が十分にあることが前提。</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">tax_rate_percent</span> <span class="o">&lt;=</span> <span class="mi">100</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"税率は 0 以上 100 以下のパーセントで指定する"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">expense</span> <span class="o">*</span> <span class="n">tax_rate_percent</span> <span class="o">//</span> <span class="mi">100</span>
+    <span class="n">tax</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="o">*</span> <span class="n">tax_rate_percent</span> <span class="o">//</span> <span class="mi">100</span>
+    <span class="k">return</span> <span class="n">tax</span> <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="n">tax</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">fcf_from_operating_profit</span><span class="p">(</span>
@@ -5399,7 +5430,7 @@
 
 <span class="sd">    営業利益 ×（1 − 税率）+ 減価償却費 − 運転資本の増加 − 設備投資。</span>
 <span class="sd">    """</span>
-    <span class="n">after_tax</span> <span class="o">=</span> <span class="n">operating_profit</span> <span class="o">-</span> <span class="n">tax_shield</span><span class="p">(</span><span class="n">operating_profit</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">)</span>
+    <span class="n">after_tax</span> <span class="o">=</span> <span class="n">operating_profit</span> <span class="o">-</span> <span class="n">tax_amount</span><span class="p">(</span><span class="n">operating_profit</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">after_tax</span> <span class="o">+</span> <span class="n">depreciation</span> <span class="o">-</span> <span class="n">working_capital_increase</span> <span class="o">-</span> <span class="n">capital_expenditure</span>
 
 
@@ -5408,17 +5439,17 @@
 
 <span class="sd">    売却益には税金がかかり、売却損は税金を減らすと仮定する。</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="n">price</span> <span class="o">-</span> <span class="n">tax_shield</span><span class="p">(</span><span class="n">price</span> <span class="o">-</span> <span class="n">book_value</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">price</span> <span class="o">-</span> <span class="n">tax_amount</span><span class="p">(</span><span class="n">price</span> <span class="o">-</span> <span class="n">book_value</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">)</span>
 </code></pre></div>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>42 passed
+<div class="highlight"><pre><span></span><code>47 passed
 </code></pre></div>
 <p>ここで作った FCF は、営業利益から組み立てたものです。第 11 章では、キャッシュ・フロー計算書から求める FCF を作り、2 つが一致しない理由を調べます。</p>
 <h3 id="refactor">Refactor<a class="headerlink" href="#refactor" title="Permanent link">&para;</a></h3>
-<p>投資であることの確認（<code>check_investment</code>）と、税金の計算（<code>tax_shield</code>）は、それぞれ 1 か所にまとまっています。章全体のテスト（図のテストを含む）は次のとおりです。</p>
+<p>投資であることの確認（<code>check_investment</code>）と、税金の計算（<code>tax_amount</code>）は、それぞれ 1 か所にまとまっています。章全体のテスト（図のテストを含む）は次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter10
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>45 passed
+<div class="highlight"><pre><span></span><code>50 passed
 </code></pre></div>
 <h3 id="_4">予想の答え合わせ<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p><code>practice/chapter10/answer.py</code> に保存して、<code>uv run python -m practice.chapter10.answer</code> で実行します。</p>
@@ -5522,7 +5553,7 @@ B: 内部収益率 30%、正味現在価値 181.8
 <p><strong>交互</strong>: 減価償却費は 180,000 円、節税額は 54,000 円です。</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_交互の解答</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">expense</span> <span class="o">=</span> <span class="n">straight_line_depreciation</span><span class="p">(</span><span class="mi">900_000</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="p">(</span><span class="n">expense</span><span class="p">,</span> <span class="n">tax_shield</span><span class="p">(</span><span class="n">expense</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="mi">180_000</span><span class="p">,</span> <span class="mi">54_000</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">expense</span><span class="p">,</span> <span class="n">tax_amount</span><span class="p">(</span><span class="n">expense</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="mi">180_000</span><span class="p">,</span> <span class="mi">54_000</span><span class="p">)</span>
 </code></pre></div>
 </details>
 <h3 id="_6">到達の確認<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>

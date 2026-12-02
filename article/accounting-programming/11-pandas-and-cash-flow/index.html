@@ -1960,7 +1960,7 @@
   <a href="#2-fcf" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2 つの FCF の違いを分解する
+        2 つの FCF の違い
       
     </span>
   </a>
@@ -4967,6 +4967,10 @@
 <td style="text-align: left;">CF 計算書、フリー・キャッシュ・フロー</td>
 <td style="text-align: left;"><code>cash_flow_statement</code>、<code>free_cash_flow</code></td>
 </tr>
+<tr>
+<td style="text-align: left;">2 つの FCF の差の内訳</td>
+<td style="text-align: left;"><code>fcf_reconciliation</code>（練習問題で作る）</td>
+</tr>
 </tbody>
 </table>
 <h2 id="112">11.2 この章のデータ<a class="headerlink" href="#112" title="Permanent link">&para;</a></h2>
@@ -5017,20 +5021,49 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">税引前当期純利益</td>
-<td style="text-align: right;">9,400</td>
+<td style="text-align: left;">売上高</td>
+<td style="text-align: right;">120,000</td>
 </tr>
 <tr>
-<td style="text-align: left;">当期純利益</td>
-<td style="text-align: right;">6,700</td>
+<td style="text-align: left;">売上原価</td>
+<td style="text-align: right;">84,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">人件費</td>
+<td style="text-align: right;">13,500</td>
 </tr>
 <tr>
 <td style="text-align: left;">減価償却費</td>
 <td style="text-align: right;">6,000</td>
 </tr>
+<tr>
+<td style="text-align: left;">その他の販売費</td>
+<td style="text-align: right;">7,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">受取利息・配当</td>
+<td style="text-align: right;">400</td>
+</tr>
+<tr>
+<td style="text-align: left;">支払利息</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">固定資産の売却益</td>
+<td style="text-align: right;">500</td>
+</tr>
+<tr>
+<td style="text-align: left;">法人税等</td>
+<td style="text-align: right;">2,700</td>
+</tr>
+<tr>
+<td style="text-align: left;">設備投資（有形固定資産の取得）</td>
+<td style="text-align: right;">12,000</td>
+</tr>
 </tbody>
 </table>
-<p>CSV には現金の残高もありますが、予想を終えるまで、ファイルは開かないでください。データの前提（利息は発生した期に払う、売上原価はすべて商品の仕入れ、など）は <code>data/README.md</code> にあります。貸借が一致し、期をまたぐ残高がつながることは、テスト（<code>test/tools/test_company_data.py</code>）で確かめています。</p>
+<p>営業利益、経常利益、税引前当期純利益、当期純利益は、この表から手で求められます。たとえば、営業利益は 120,000 − 84,000 − 13,500 − 6,000 − 7,000 = 9,500 です。FY2 の税引前当期純利益は 9,400、当期純利益は 6,700 になります。
+CSV には現金の残高もありますが、予想を終えるまで、ファイルは開かないでください。予想を終えたら、開いて構いません。以降のテストの期待値は、第 1 章と同じく、CSV の値から<strong>紙で計算してから</strong>書きます。データの前提（利息は発生した期に払う、売上原価はすべて商品の仕入れ、など）は <code>data/README.md</code> にあります。貸借が一致し、期をまたぐ残高がつながることは、テスト（<code>test/tools/test_company_data.py</code>）で確かめています。</p>
 <h2 id="113">11.3 予想する<a class="headerlink" href="#113" title="Permanent link">&para;</a></h2>
 <ol>
 <li>FY2 の当期純利益は 6,700 でした。現金の残高は、FY1 の 12,000 より増えたでしょうか、減ったでしょうか</li>
@@ -5075,7 +5108,8 @@
 </ul>
 </li>
 </ul>
-<p>間接法も直接法も、途中の<strong>小計</strong>は同じ金額になります。小計の下に、利息や配当の受け払い、法人税等の支払を表示します。利息と配当の区分には、2 つの方法があります（第 117 条）。この章では、<strong>利息と配当の受取と利息の支払を営業活動、配当の支払を財務活動</strong>にします。</p>
+<p>間接法も直接法も、途中の<strong>小計</strong>は同じ金額になります。小計の下に、利息や配当の受け払い、法人税等の支払を表示します。</p>
+<p>間接法の出発点の税引前当期純利益には、受取利息・配当と支払利息が含まれています。小計を直接法の「営業収入 − 営業支出」と同じ金額にそろえるために、<strong>受取利息・配当は引き、支払利息は足して、いったん取り除きます</strong>。その代わりに、小計の下で、<strong>実際に受け払いした額</strong>を足し引きします。この章では、利息は発生した額をそのまま受け払いしたとします（未収・未払の利息はありません）。そのため、小計の上と下で、同じ額が逆の符号で現れて、打ち消し合います。利息と配当の区分には、2 つの方法があります（第 117 条）。この章では、<strong>利息と配当の受取と利息の支払を営業活動、配当の支払を財務活動</strong>にします。</p>
 <p><strong>フリー・キャッシュ・フロー</strong>は、この章では、営業活動と投資活動の合計とします。</p>
 <p>条文は 2026-12-01 に <a href="https://laws.e-gov.go.jp/">e-Gov 法令検索</a> で確認しました。</p>
 <h2 id="115">11.5 プログラミング<a class="headerlink" href="#115" title="Permanent link">&para;</a></h2>
@@ -5119,10 +5153,10 @@ FY3   12200  132000
 <!-- replay: imports practice/chapter11/test_cash_flow.py -->
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter11.cash_flow</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_company</span><span class="p">,</span> <span class="n">with_totals</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter11</span><span class="w"> </span><span class="kn">import</span> <span class="n">cash_flow</span> <span class="k">as</span> <span class="n">cf</span>
 </code></pre></div>
 <!-- replay: add practice/chapter11/test_cash_flow.py -->
-<div class="highlight"><pre><span></span><code><span class="n">DATA</span> <span class="o">=</span> <span class="n">load_company</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><span class="n">DATA</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">load_company</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_データは項目を行に期を列にして読み込む</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -5131,7 +5165,7 @@ FY3   12200  132000
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_合計と利益の行を足す</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">totals</span> <span class="o">=</span> <span class="n">with_totals</span><span class="p">(</span><span class="n">DATA</span><span class="p">)</span>
+    <span class="n">totals</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">with_totals</span><span class="p">(</span><span class="n">DATA</span><span class="p">)</span>
     <span class="n">expected</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"operating_profit"</span><span class="p">:</span> <span class="mi">9_500</span><span class="p">,</span>
         <span class="s2">"ordinary_profit"</span><span class="p">:</span> <span class="mi">8_900</span><span class="p">,</span>
@@ -5149,11 +5183,11 @@ FY3   12200  132000
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_合計を足しても元の表は変わらない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">before</span> <span class="o">=</span> <span class="n">DATA</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="n">with_totals</span><span class="p">(</span><span class="n">DATA</span><span class="p">)</span>
+    <span class="n">cf</span><span class="o">.</span><span class="n">with_totals</span><span class="p">(</span><span class="n">DATA</span><span class="p">)</span>
     <span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_frame_equal</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="n">before</span><span class="p">)</span>
 </code></pre></div>
 <!-- replay: run -->
-<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'practice.chapter11.cash_flow'
+<div class="highlight"><pre><span></span><code>ImportError: cannot import name 'cash_flow' from 'practice.chapter11'
 </code></pre></div>
 <p>データの場所は、このファイルの場所から求めます。<code>Path(__file__).resolve().parents[2]</code> は、2 つ上のディレクトリ（アプリのディレクトリ）です。</p>
 <!-- replay: add practice/chapter11/cash_flow.py -->
@@ -5214,27 +5248,22 @@ FY3   12200  132000
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter11.cash_flow</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">amount_change</span><span class="p">,</span>
-    <span class="n">load_company</span><span class="p">,</span>
-    <span class="n">previous_year</span><span class="p">,</span>
-    <span class="n">with_totals</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter11</span><span class="w"> </span><span class="kn">import</span> <span class="n">cash_flow</span> <span class="k">as</span> <span class="n">cf</span>
 </code></pre></div>
 <!-- replay: add practice/chapter11/test_cash_flow.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_前の期は左隣の列</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">previous_year</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"FY2"</span>
-    <span class="k">assert</span> <span class="n">previous_year</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"FY1"</span>
+    <span class="k">assert</span> <span class="n">cf</span><span class="o">.</span><span class="n">previous_year</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"FY2"</span>
+    <span class="k">assert</span> <span class="n">cf</span><span class="o">.</span><span class="n">previous_year</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"FY1"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_最初の期には前の期がない</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"前の期"</span><span class="p">):</span>
-        <span class="n">previous_year</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY1"</span><span class="p">)</span>
+        <span class="n">cf</span><span class="o">.</span><span class="n">previous_year</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY1"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_増減は当期から前の期を引く</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">amount_change</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"receivables"</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4_000</span>
-    <span class="k">assert</span> <span class="n">amount_change</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"inventories"</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">)</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1_000</span>
+    <span class="k">assert</span> <span class="n">cf</span><span class="o">.</span><span class="n">amount_change</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"receivables"</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4_000</span>
+    <span class="k">assert</span> <span class="n">cf</span><span class="o">.</span><span class="n">amount_change</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"inventories"</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">)</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1_000</span>
 </code></pre></div>
 <!-- replay: add practice/chapter11/cash_flow.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">previous_year</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">year</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -5257,21 +5286,9 @@ FY3   12200  132000
 <div class="highlight"><pre><span></span><code>6 passed
 </code></pre></div>
 <h3 id="_2">間接法の営業キャッシュ・フロー<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
-<!-- replay: imports practice/chapter11/test_cash_flow.py -->
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter11.cash_flow</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">amount_change</span><span class="p">,</span>
-    <span class="n">load_company</span><span class="p">,</span>
-    <span class="n">operating_cf_indirect</span><span class="p">,</span>
-    <span class="n">previous_year</span><span class="p">,</span>
-    <span class="n">with_totals</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div>
 <!-- replay: add practice/chapter11/test_cash_flow.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_間接法は税引前当期純利益から調整する</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">operating_cf_indirect</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
+    <span class="k">assert</span> <span class="n">cf</span><span class="o">.</span><span class="n">operating_cf_indirect</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
         <span class="s2">"pretax_profit"</span><span class="p">:</span> <span class="mi">9_400</span><span class="p">,</span>
         <span class="s2">"depreciation"</span><span class="p">:</span> <span class="mi">6_000</span><span class="p">,</span>
         <span class="s2">"interest_dividend_income"</span><span class="p">:</span> <span class="o">-</span><span class="mi">400</span><span class="p">,</span>
@@ -5289,10 +5306,11 @@ FY3   12200  132000
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_棚卸資産が減れば営業のキャッシュは増える</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">cf</span> <span class="o">=</span> <span class="n">operating_cf_indirect</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">cf</span><span class="p">[</span><span class="s2">"inventories"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1_000</span>
-    <span class="k">assert</span> <span class="p">(</span><span class="n">cf</span><span class="p">[</span><span class="s2">"subtotal"</span><span class="p">],</span> <span class="n">cf</span><span class="p">[</span><span class="s2">"total"</span><span class="p">])</span> <span class="o">==</span> <span class="p">(</span><span class="mi">16_000</span><span class="p">,</span> <span class="mi">12_700</span><span class="p">)</span>
+    <span class="n">flow</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">operating_cf_indirect</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">flow</span><span class="p">[</span><span class="s2">"inventories"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1_000</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">flow</span><span class="p">[</span><span class="s2">"subtotal"</span><span class="p">],</span> <span class="n">flow</span><span class="p">[</span><span class="s2">"total"</span><span class="p">])</span> <span class="o">==</span> <span class="p">(</span><span class="mi">16_000</span><span class="p">,</span> <span class="mi">12_700</span><span class="p">)</span>
 </code></pre></div>
+<p>テストの <code>interest_dividend_income</code>（−400）と <code>interest_expense</code>（+1,000）は、損益から取り除く調整です。小計の下の <code>interest_dividend_received</code>（+400）と <code>interest_paid</code>（−1,000）が、実際の受け払いです。</p>
 <p>小計より下の部分は、直接法でも同じなので、別の関数にします。法人税等の支払は、「当期の法人税等 − 未払の法人税等の増加」です。</p>
 <!-- replay: add practice/chapter11/cash_flow.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">_cash_after_subtotal</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">year</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
@@ -5338,22 +5356,9 @@ FY3   12200  132000
 </code></pre></div>
 <h3 id="_3">直接法の営業キャッシュ・フロー<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>営業収入は「売上高 − 売上債権の増加」です。この式は、貸倒れや前受金がない場合の簡単な形です。仕入の支払は、「売上原価 + 棚卸資産の増加 − 仕入債務の増加」です。<strong>2 つの方法で、小計が一致すること</strong>を、テストにします。</p>
-<!-- replay: imports practice/chapter11/test_cash_flow.py -->
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter11.cash_flow</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">amount_change</span><span class="p">,</span>
-    <span class="n">load_company</span><span class="p">,</span>
-    <span class="n">operating_cf_direct</span><span class="p">,</span>
-    <span class="n">operating_cf_indirect</span><span class="p">,</span>
-    <span class="n">previous_year</span><span class="p">,</span>
-    <span class="n">with_totals</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div>
 <!-- replay: add practice/chapter11/test_cash_flow.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_直接法は収入と支出を並べる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">operating_cf_direct</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
+    <span class="k">assert</span> <span class="n">cf</span><span class="o">.</span><span class="n">operating_cf_direct</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
         <span class="s2">"receipts_from_customers"</span><span class="p">:</span> <span class="mi">116_000</span><span class="p">,</span>
         <span class="s2">"payments_for_purchases"</span><span class="p">:</span> <span class="o">-</span><span class="mi">84_500</span><span class="p">,</span>
         <span class="s2">"payments_to_employees"</span><span class="p">:</span> <span class="o">-</span><span class="mi">13_500</span><span class="p">,</span>
@@ -5368,8 +5373,8 @@ FY3   12200  132000
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"FY2"</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_直接法と間接法の小計と合計は一致する</span><span class="p">(</span><span class="n">year</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">direct</span> <span class="o">=</span> <span class="n">operating_cf_direct</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span>
-    <span class="n">indirect</span> <span class="o">=</span> <span class="n">operating_cf_indirect</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span>
+    <span class="n">direct</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">operating_cf_direct</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span>
+    <span class="n">indirect</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">operating_cf_indirect</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span>
     <span class="k">assert</span> <span class="n">direct</span><span class="p">[</span><span class="s2">"subtotal"</span><span class="p">]</span> <span class="o">==</span> <span class="n">indirect</span><span class="p">[</span><span class="s2">"subtotal"</span><span class="p">]</span>
     <span class="k">assert</span> <span class="n">direct</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]</span> <span class="o">==</span> <span class="n">indirect</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]</span>
 </code></pre></div>
@@ -5397,24 +5402,9 @@ FY3   12200  132000
 <div class="highlight"><pre><span></span><code>11 passed
 </code></pre></div>
 <h3 id="_4">投資と財務<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<!-- replay: imports practice/chapter11/test_cash_flow.py -->
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter11.cash_flow</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">amount_change</span><span class="p">,</span>
-    <span class="n">financing_cf</span><span class="p">,</span>
-    <span class="n">investing_cf</span><span class="p">,</span>
-    <span class="n">load_company</span><span class="p">,</span>
-    <span class="n">operating_cf_direct</span><span class="p">,</span>
-    <span class="n">operating_cf_indirect</span><span class="p">,</span>
-    <span class="n">previous_year</span><span class="p">,</span>
-    <span class="n">with_totals</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div>
 <!-- replay: add practice/chapter11/test_cash_flow.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_投資のキャッシュは取得がマイナスで売却がプラス</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">investing_cf</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
+    <span class="k">assert</span> <span class="n">cf</span><span class="o">.</span><span class="n">investing_cf</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
         <span class="s2">"acquisition_tangible"</span><span class="p">:</span> <span class="o">-</span><span class="mi">12_000</span><span class="p">,</span>
         <span class="s2">"proceeds_sale_tangible"</span><span class="p">:</span> <span class="mi">1_500</span><span class="p">,</span>
         <span class="s2">"acquisition_securities"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1_000</span><span class="p">,</span>
@@ -5423,7 +5413,7 @@ FY3   12200  132000
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_財務のキャッシュは借入と出資がプラスで返済と配当がマイナス</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">financing_cf</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
+    <span class="k">assert</span> <span class="n">cf</span><span class="o">.</span><span class="n">financing_cf</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
         <span class="s2">"short_term_loans"</span><span class="p">:</span> <span class="mi">500</span><span class="p">,</span>
         <span class="s2">"long_term_borrowing"</span><span class="p">:</span> <span class="mi">3_000</span><span class="p">,</span>
         <span class="s2">"long_term_repayment"</span><span class="p">:</span> <span class="o">-</span><span class="mi">6_000</span><span class="p">,</span>
@@ -5467,26 +5457,9 @@ FY3   12200  132000
 </code></pre></div>
 <h3 id="cf">CF 計算書と、現金の残高の確認<a class="headerlink" href="#cf" title="Permanent link">&para;</a></h3>
 <p>3 区分の合計は、現金の増減です。<strong>「期首の現金 + 増減」が、貸借対照表の期末の現金と一致する</strong>ことが、計算全体の確かめになります。</p>
-<!-- replay: imports practice/chapter11/test_cash_flow.py -->
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter11.cash_flow</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">amount_change</span><span class="p">,</span>
-    <span class="n">cash_flow_statement</span><span class="p">,</span>
-    <span class="n">financing_cf</span><span class="p">,</span>
-    <span class="n">free_cash_flow</span><span class="p">,</span>
-    <span class="n">investing_cf</span><span class="p">,</span>
-    <span class="n">load_company</span><span class="p">,</span>
-    <span class="n">operating_cf_direct</span><span class="p">,</span>
-    <span class="n">operating_cf_indirect</span><span class="p">,</span>
-    <span class="n">previous_year</span><span class="p">,</span>
-    <span class="n">with_totals</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div>
 <!-- replay: add practice/chapter11/test_cash_flow.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_キャッシュフロー計算書は2期分の区分と増減と残高を並べる</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">statement</span> <span class="o">=</span> <span class="n">cash_flow_statement</span><span class="p">(</span><span class="n">DATA</span><span class="p">)</span>
+    <span class="n">statement</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">cash_flow_statement</span><span class="p">(</span><span class="n">DATA</span><span class="p">)</span>
     <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">statement</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"FY2"</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">]</span>
     <span class="k">assert</span> <span class="n">statement</span><span class="p">[</span><span class="s2">"FY2"</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
         <span class="s2">"operating"</span><span class="p">:</span> <span class="mi">8_000</span><span class="p">,</span>
@@ -5499,7 +5472,7 @@ FY3   12200  132000
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_期末の残高は貸借対照表の現金と一致する</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">statement</span> <span class="o">=</span> <span class="n">cash_flow_statement</span><span class="p">(</span><span class="n">DATA</span><span class="p">)</span>
+    <span class="n">statement</span> <span class="o">=</span> <span class="n">cf</span><span class="o">.</span><span class="n">cash_flow_statement</span><span class="p">(</span><span class="n">DATA</span><span class="p">)</span>
     <span class="n">cash</span> <span class="o">=</span> <span class="n">DATA</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="s2">"cash"</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
     <span class="k">assert</span> <span class="n">statement</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="s2">"cash_at_end"</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
         <span class="n">year</span><span class="p">:</span> <span class="n">cash</span><span class="p">[</span><span class="n">year</span><span class="p">]</span> <span class="k">for</span> <span class="n">year</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"FY2"</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">]</span>
@@ -5508,7 +5481,7 @@ FY3   12200  132000
 
 <span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">((</span><span class="s2">"year"</span><span class="p">,</span> <span class="s2">"expected"</span><span class="p">),</span> <span class="p">[(</span><span class="s2">"FY2"</span><span class="p">,</span> <span class="o">-</span><span class="mi">3_500</span><span class="p">),</span> <span class="p">(</span><span class="s2">"FY3"</span><span class="p">,</span> <span class="mi">5_700</span><span class="p">)])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">test_フリーキャッシュフローは営業と投資の合計</span><span class="p">(</span><span class="n">year</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expected</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">free_cash_flow</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
+    <span class="k">assert</span> <span class="n">cf</span><span class="o">.</span><span class="n">free_cash_flow</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
 </code></pre></div>
 <!-- replay: add practice/chapter11/cash_flow.py -->
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">cash_flow_statement</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
@@ -5539,97 +5512,50 @@ FY3   12200  132000
 <!-- replay: run -->
 <div class="highlight"><pre><span></span><code>17 passed
 </code></pre></div>
-<h3 id="2-fcf">2 つの FCF の違いを分解する<a class="headerlink" href="#2-fcf" title="Permanent link">&para;</a></h3>
-<p>第 10 章の FCF は、営業利益に仮の税率を掛けて作りました。CF 計算書の FCF は、実際の受け払いです。差を内訳に分けて、<strong>内訳を足すと計算書の金額になる</strong>ことを、期と税率を変えて確かめます。</p>
-<!-- replay: imports practice/chapter11/test_cash_flow.py -->
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">practice.chapter11.cash_flow</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">amount_change</span><span class="p">,</span>
-    <span class="n">cash_flow_statement</span><span class="p">,</span>
-    <span class="n">fcf_reconciliation</span><span class="p">,</span>
-    <span class="n">financing_cf</span><span class="p">,</span>
-    <span class="n">free_cash_flow</span><span class="p">,</span>
-    <span class="n">investing_cf</span><span class="p">,</span>
-    <span class="n">load_company</span><span class="p">,</span>
-    <span class="n">operating_cf_direct</span><span class="p">,</span>
-    <span class="n">operating_cf_indirect</span><span class="p">,</span>
-    <span class="n">previous_year</span><span class="p">,</span>
-    <span class="n">with_totals</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div>
-<!-- replay: add practice/chapter11/test_cash_flow.py -->
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_2つのフリーキャッシュフローの差を内訳に分ける</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">assert</span> <span class="n">fcf_reconciliation</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="s2">"FY2"</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span>
-        <span class="s2">"formula_fcf"</span><span class="p">:</span> <span class="o">-</span><span class="mi">3_850</span><span class="p">,</span>
-        <span class="s2">"tax_difference"</span><span class="p">:</span> <span class="mi">450</span><span class="p">,</span>
-        <span class="s2">"interest_dividend"</span><span class="p">:</span> <span class="o">-</span><span class="mi">600</span><span class="p">,</span>
-        <span class="s2">"asset_sales"</span><span class="p">:</span> <span class="mi">1_500</span><span class="p">,</span>
-        <span class="s2">"securities"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1_000</span><span class="p">,</span>
-        <span class="s2">"statement_fcf"</span><span class="p">:</span> <span class="o">-</span><span class="mi">3_500</span><span class="p">,</span>
-    <span class="p">}</span>
-
-
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"year"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"FY2"</span><span class="p">,</span> <span class="s2">"FY3"</span><span class="p">])</span>
-<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"rate"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">])</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">test_内訳を足すと計算書のフリーキャッシュフローになる</span><span class="p">(</span><span class="n">year</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">rate</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">parts</span> <span class="o">=</span> <span class="n">fcf_reconciliation</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="n">year</span><span class="p">,</span> <span class="n">rate</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="n">parts</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="n">parts</span><span class="p">[</span><span class="s2">"statement_fcf"</span><span class="p">]</span>
-    <span class="k">assert</span> <span class="n">parts</span><span class="p">[</span><span class="s2">"statement_fcf"</span><span class="p">]</span> <span class="o">==</span> <span class="n">free_cash_flow</span><span class="p">(</span><span class="n">DATA</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span>
-</code></pre></div>
-<p>第 10 章の関数を使うので、<code>import</code> を足します。</p>
-<!-- replay: imports practice/chapter11/cash_flow.py -->
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">lib.chapter10.appraisal</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">fcf_from_operating_profit</span><span class="p">,</span>
-    <span class="n">tax_shield</span><span class="p">,</span>
-    <span class="n">working_capital</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div>
-<!-- replay: add practice/chapter11/cash_flow.py -->
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fcf_reconciliation</span><span class="p">(</span>
-    <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">year</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">:</span> <span class="nb">int</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""営業利益から求めた FCF と、計算書から求めた FCF の差を内訳に分ける。"""</span>
-    <span class="n">d</span> <span class="o">=</span> <span class="n">with_totals</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-    <span class="n">now</span><span class="p">,</span> <span class="n">before</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">year</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="n">previous_year</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">year</span><span class="p">)]</span>
-    <span class="n">increase</span> <span class="o">=</span> <span class="n">working_capital</span><span class="p">(</span>
-        <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">[</span><span class="s2">"receivables"</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">[</span><span class="s2">"inventories"</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">[</span><span class="s2">"payables"</span><span class="p">])</span>
-    <span class="p">)</span> <span class="o">-</span> <span class="n">working_capital</span><span class="p">(</span>
-        <span class="nb">int</span><span class="p">(</span><span class="n">before</span><span class="p">[</span><span class="s2">"receivables"</span><span class="p">]),</span>
-        <span class="nb">int</span><span class="p">(</span><span class="n">before</span><span class="p">[</span><span class="s2">"inventories"</span><span class="p">]),</span>
-        <span class="nb">int</span><span class="p">(</span><span class="n">before</span><span class="p">[</span><span class="s2">"payables"</span><span class="p">]),</span>
-    <span class="p">)</span>
-    <span class="n">operating</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">[</span><span class="s2">"operating_profit"</span><span class="p">])</span>
-    <span class="n">formula</span> <span class="o">=</span> <span class="n">fcf_from_operating_profit</span><span class="p">(</span>
-        <span class="n">operating</span><span class="p">,</span>
-        <span class="n">tax_rate_percent</span><span class="p">,</span>
-        <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">[</span><span class="s2">"depreciation"</span><span class="p">]),</span>
-        <span class="n">increase</span><span class="p">,</span>
-        <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">[</span><span class="s2">"acquisition_tangible"</span><span class="p">]),</span>
-    <span class="p">)</span>
-    <span class="n">paid_taxes</span> <span class="o">=</span> <span class="o">-</span><span class="n">_cash_after_subtotal</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">year</span><span class="p">)[</span><span class="s2">"income_taxes_paid"</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
-        <span class="p">{</span>
-            <span class="s2">"formula_fcf"</span><span class="p">:</span> <span class="n">formula</span><span class="p">,</span>
-            <span class="c1"># 仮定した税金と、実際に払った税金の差</span>
-            <span class="s2">"tax_difference"</span><span class="p">:</span> <span class="n">tax_shield</span><span class="p">(</span><span class="n">operating</span><span class="p">,</span> <span class="n">tax_rate_percent</span><span class="p">)</span> <span class="o">-</span> <span class="n">paid_taxes</span><span class="p">,</span>
-            <span class="s2">"interest_dividend"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span>
-                <span class="n">now</span><span class="p">[</span><span class="s2">"interest_dividend_income"</span><span class="p">]</span> <span class="o">-</span> <span class="n">now</span><span class="p">[</span><span class="s2">"interest_expense"</span><span class="p">]</span>
-            <span class="p">),</span>
-            <span class="s2">"asset_sales"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">[</span><span class="s2">"proceeds_sale_tangible"</span><span class="p">]),</span>
-            <span class="s2">"securities"</span><span class="p">:</span> <span class="o">-</span><span class="nb">int</span><span class="p">(</span><span class="n">now</span><span class="p">[</span><span class="s2">"acquisition_securities"</span><span class="p">]),</span>
-            <span class="s2">"statement_fcf"</span><span class="p">:</span> <span class="n">free_cash_flow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">year</span><span class="p">),</span>
-        <span class="p">}</span>
-    <span class="p">)</span>
-</code></pre></div>
-<!-- replay: run -->
-<div class="highlight"><pre><span></span><code>24 passed
-</code></pre></div>
+<h3 id="2-fcf">2 つの FCF の違い<a class="headerlink" href="#2-fcf" title="Permanent link">&para;</a></h3>
+<p>第 10 章の FCF は、営業利益に仮の税率を掛けて作りました。CF 計算書の FCF は、実際の受け払いです。2 つの差は、次の内訳に分けられます（FY2、仮の税率 30%）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">内訳</th>
+<th style="text-align: left;">意味</th>
+<th style="text-align: right;">金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>formula_fcf</code></td>
+<td style="text-align: left;">第 10 章の式（営業利益から）の FCF</td>
+<td style="text-align: right;">−3,850</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tax_difference</code></td>
+<td style="text-align: left;">仮定した税金と、実際に払った税金の差</td>
+<td style="text-align: right;">+450</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>interest_dividend</code></td>
+<td style="text-align: left;">受取利息・配当 − 支払利息。営業利益には入らず、CF 計算書の営業活動には入る</td>
+<td style="text-align: right;">−600</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>asset_sales</code></td>
+<td style="text-align: left;">固定資産の売却収入。CF 計算書の投資活動に入り、第 10 章の式には入らない</td>
+<td style="text-align: right;">+1,500</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>securities</code></td>
+<td style="text-align: left;">有価証券の取得。同じく投資活動に入る</td>
+<td style="text-align: right;">−1,000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>statement_fcf</code></td>
+<td style="text-align: left;">CF 計算書の営業活動 + 投資活動</td>
+<td style="text-align: right;">−3,500</td>
+</tr>
+</tbody>
+</table>
+<p>内訳を足すと、−3,850 + 450 − 600 + 1,500 − 1,000 = −3,500 で、CF 計算書の FCF になります。この内訳を作る関数 <code>fcf_reconciliation</code> は、練習問題（発展）で作ります。完成形と、期と税率を変えても内訳の合計が一致することのテストは、<code>lib/chapter11/cash_flow.py</code> と <code>test/chapter11/test_cash_flow.py</code> にあります。</p>
 <h3 id="refactor">Refactor<a class="headerlink" href="#refactor" title="Permanent link">&para;</a></h3>
 <p>小計より下の項目と、合計の足し方は、それぞれ 1 つの関数にまとめました。完成形は <code>lib/chapter11/cash_flow.py</code> です。章全体のテスト（図のテストを含む）は次のとおりです。</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>test/chapter11
@@ -5722,6 +5648,10 @@ statement_fcf: -3,500
 <td style="text-align: left;">交互</td>
 <td style="text-align: left;">第 10 章の復習です。FY2 の固定資産の売却は、手取り 1,500、売却益 500 でした。帳簿価額はいくらで、税率 30% のとき <code>after_tax_sale_proceeds</code> はいくらですか</td>
 </tr>
+<tr>
+<td style="text-align: left;">発展</td>
+<td style="text-align: left;">上の内訳の表を作る関数 <code>fcf_reconciliation(data, year, tax_rate_percent)</code> を、テストから書いてください。期（FY2・FY3）と税率（0・30・45）を変えても、内訳の合計が <code>free_cash_flow</code> と一致することを確かめます</td>
+</tr>
 </tbody>
 </table>
 <details class="note">
@@ -5745,6 +5675,7 @@ statement_fcf: -3,500
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_交互の解答</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="k">assert</span> <span class="n">after_tax_sale_proceeds</span><span class="p">(</span><span class="mi">1_500</span><span class="p">,</span> <span class="mi">1_000</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1_350</span>
 </code></pre></div>
+<p><strong>発展</strong>: 完成形は <code>lib/chapter11/cash_flow.py</code> の <code>fcf_reconciliation</code> です（テストは <code>test/chapter11/test_cash_flow.py</code>）。まず、FY2・税率 30% の内訳の表の値をテストにします。次に、期と税率を変えて、内訳の合計が <code>free_cash_flow</code> と一致することを確かめます。実装では、第 10 章の <code>fcf_from_operating_profit</code>・<code>tax_amount</code>・<code>working_capital</code> を使います。</p>
 </details>
 <h2 id="118">11.8 振り返り<a class="headerlink" href="#118" title="Permanent link">&para;</a></h2>
 <ul>
