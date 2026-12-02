@@ -54,6 +54,18 @@ def test_最初のコードのセルは数字を書き換えるセル(path: Path
     assert _code_cells(path)[0].metadata.get("tags") == ["parameters"]
 
 
+def test_ノートブックの実行テストは全体の制限を既定より広げている() -> None:
+    """カーネルの起動を含む 1 件の全体に、既定（60 秒）では足りない。
+
+    高負荷の中で全件を流すと、1 件が 60 秒を少し超えて失敗した（単独では数秒）。
+    """
+    marks = getattr(test_ノートブックは上から順にエラーなく実行できる, "pytestmark", [])
+    limits = [m.args[0] for m in marks if m.name == "timeout"]
+    assert limits
+    assert limits[0] >= 180
+
+
+@pytest.mark.timeout(180)
 @pytest.mark.parametrize("path", PATHS, ids=lambda p: p.stem)
 def test_ノートブックは上から順にエラーなく実行できる(path: Path) -> None:
     notebook = _read(path)
