@@ -124,9 +124,9 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-02T00:00:00Z }
 | H5 | 修正済み | 「学習用で実務の判断を示すものではない」を `how-to-read.md` にも書いた |
 | H6 | 修正済み | 記号表を、実際の記事で確認した記号に合わせた（Σ の衝突、w・n・R_f など）。記号を使う第 8・9・10・18・19・20 章から、記号表へリンクした |
 | H7 | 一部（①のみ） | 第 11 章のテストをモジュール import（`cf.`）にして、7 回あった import の書き換えを 2 回にした（831 → 746 行）。②「2 つの FCF の違い」を別の章へ移す案は、章構成の変更なので、承認待ち |
+| M1 | 修正済み（push 前で CI は未確認） | `python-ci.yml`・`article-docs.yml` に `workflow_call` を足し、公開（`mkdocs.yml`）がそれを呼んで、成功してから公開するようにした（`needs`）。`workflow_run` は、パスで絞った CI が動かない push で、公開が永遠に待つので採らなかった。main の push は公開の経由だけにして、検査が 2 回走らないようにした。`npm ci`、Node.js 22 の固定、`site/` の存在確認も足した。副作用: main への push は、記事と無関係でも Python CI（約 4 分）を通る |
 
 - 検証: `tox -e all`（テスト、lint、format、mypy、記事・予想・図の検査）が通った。`replay_article` で、第 5・10・11・16 章の手順再現も通った
-| M1 | 修正済み（push 前で CI は未確認） | `python-ci.yml`・`article-docs.yml` に `workflow_call` を足し、公開（`mkdocs.yml`）がそれを呼んで、成功してから公開するようにした（`needs`）。`workflow_run` は、パスで絞った CI が動かない push で、公開が永遠に待つので採らなかった。main の push は公開の経由だけにして、検査が 2 回走らないようにした。`npm ci`、Node.js 22 の固定、`site/` の存在確認も足した。副作用: main への push は、記事と無関係でも Python CI（約 4 分）を通る |
 
 - 中・低の指摘のうち、M2〜M11 と L1〜L13 は未対応。次の対応を決める
 
