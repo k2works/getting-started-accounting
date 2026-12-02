@@ -107,6 +107,12 @@ def test_投資額1円と利益1件でも投資利益率を計算できる() -> 
     assert accounting_rate_of_return([1], 1) == pytest.approx(1.0)
 
 
+def test_投資額も利益と同じく小数を受け付ける() -> None:
+    assert accounting_rate_of_return([100.5, 200.5], investment=1_000.5) == (
+        pytest.approx(150.5 / 1_000.5)
+    )
+
+
 def test_収益性指数は受け取りの現在価値を投資額で割る() -> None:
     assert profitability_index(0.25, [-1_000, 1_000, 1_000]) == pytest.approx(1.44)
 

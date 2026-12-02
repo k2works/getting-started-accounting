@@ -65,7 +65,7 @@ def payback_period(cash_flows: Sequence[float]) -> float | None:
     return None
 
 
-def accounting_rate_of_return(profits: Sequence[float], investment: int) -> float:
+def accounting_rate_of_return(profits: Sequence[float], investment: float) -> float:
     """会計上の投資利益率 = 平均の利益 ÷ 最初の投資額。"""
     if not profits or investment <= 0:
         raise ValueError("利益が 1 つ以上と、1 円以上の投資額が必要")

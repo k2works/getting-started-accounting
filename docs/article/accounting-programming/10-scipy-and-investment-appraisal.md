@@ -180,6 +180,12 @@ def test_投資額1円と利益1件でも投資利益率を計算できる() -> 
     assert accounting_rate_of_return([1], 1) == pytest.approx(1.0)
 
 
+def test_投資額も利益と同じく小数を受け付ける() -> None:
+    assert accounting_rate_of_return([100.5, 200.5], investment=1_000.5) == (
+        pytest.approx(150.5 / 1_000.5)
+    )
+
+
 def test_収益性指数は受け取りの現在価値を投資額で割る() -> None:
     assert profitability_index(0.25, [-1_000, 1_000, 1_000]) == pytest.approx(1.44)
 
@@ -205,7 +211,7 @@ from lib.chapter09.time_value import net_present_value
 
 <!-- replay: add practice/chapter10/appraisal.py -->
 ```python
-def accounting_rate_of_return(profits: Sequence[float], investment: int) -> float:
+def accounting_rate_of_return(profits: Sequence[float], investment: float) -> float:
     """会計上の投資利益率 = 平均の利益 ÷ 最初の投資額。"""
     if not profits or investment <= 0:
         raise ValueError("利益が 1 つ以上と、1 円以上の投資額が必要")
@@ -221,7 +227,7 @@ def profitability_index(rate: float, cash_flows: Sequence[float]) -> float:
 
 <!-- replay: run -->
 ```text
-16 passed
+17 passed
 ```
 
 ### SciPy で方程式の解を求める
@@ -373,7 +379,7 @@ def internal_rate_of_return(cash_flows: Sequence[float]) -> float:
 
 <!-- replay: run -->
 ```text
-32 passed
+33 passed
 ```
 
 この探し方には限界があります。−90% から 1000% の外の解は探しません。また、0.1% の刻みの中に解が 2 つある場合や、0 に接するだけの解は、見落とすことがあります。
@@ -510,7 +516,7 @@ def after_tax_sale_proceeds(price: int, book_value: int, tax_rate_percent: int) 
 
 <!-- replay: run -->
 ```text
-45 passed
+46 passed
 ```
 
 ここで作った FCF は、営業利益から組み立てたものです。第 11 章では、キャッシュ・フロー計算書から求める FCF を作り、2 つが一致しない理由を調べます。
@@ -524,7 +530,7 @@ uv run pytest test/chapter10
 ```
 
 ```text
-48 passed
+49 passed
 ```
 
 ### 予想の答え合わせ
