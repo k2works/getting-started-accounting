@@ -281,6 +281,12 @@ def test_内部収益率がなければ空() -> None:
     assert internal_rates(NO_ROOT) == []
 
 
+def test_隣り合う刻みに解が2つあっても両方を見つける() -> None:
+    # 解は約 10.04% と 10.16%。0.1% の刻みの、隣り合う 2 つの区間に 1 つずつある
+    flows = [824_946, -1_816_531, 1_000_000]
+    assert internal_rates(flows) == pytest.approx([0.1004, 0.1016], abs=1e-4)
+
+
 @pytest.mark.parametrize("flows", [[], [100, 200], [-100, -200], [0, 0]])
 def test_符号が変わらない現金の流れには内部収益率がない(flows: list[int]) -> None:
     assert internal_rates(flows) == []
@@ -379,7 +385,7 @@ def internal_rate_of_return(cash_flows: Sequence[float]) -> float:
 
 <!-- replay: run -->
 ```text
-33 passed
+34 passed
 ```
 
 この探し方には限界があります。−90% から 1000% の外の解は探しません。また、0.1% の刻みの中に解が 2 つある場合や、0 に接するだけの解は、見落とすことがあります。
@@ -516,7 +522,7 @@ def after_tax_sale_proceeds(price: int, book_value: int, tax_rate_percent: int) 
 
 <!-- replay: run -->
 ```text
-46 passed
+47 passed
 ```
 
 ここで作った FCF は、営業利益から組み立てたものです。第 11 章では、キャッシュ・フロー計算書から求める FCF を作り、2 つが一致しない理由を調べます。
@@ -530,7 +536,7 @@ uv run pytest test/chapter10
 ```
 
 ```text
-49 passed
+50 passed
 ```
 
 ### 予想の答え合わせ

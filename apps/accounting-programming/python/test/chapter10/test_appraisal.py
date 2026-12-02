@@ -33,6 +33,12 @@ def test_内部収益率がなければ空() -> None:
     assert internal_rates(NO_ROOT) == []
 
 
+def test_隣り合う刻みに解が2つあっても両方を見つける() -> None:
+    # 解は約 10.04% と 10.16%。0.1% の刻みの、隣り合う 2 つの区間に 1 つずつある
+    flows = [824_946, -1_816_531, 1_000_000]
+    assert internal_rates(flows) == pytest.approx([0.1004, 0.1016], abs=1e-4)
+
+
 @pytest.mark.parametrize("flows", [[], [100, 200], [-100, -200], [0, 0]])
 def test_符号が変わらない現金の流れには内部収益率がない(flows: list[int]) -> None:
     assert internal_rates(flows) == []
