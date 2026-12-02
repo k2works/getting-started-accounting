@@ -26,7 +26,8 @@ flowchart LR
 | 項目 | 内容 |
 | :--- | :--- |
 | 会計の題材 | 簿記の一巡、決算整理、財務諸表のつながり、企業会計原則の一般原則 |
-| 新しく使う Python | モジュールの読み込み、例外クラス、データクラス（`dataclass`） |
+| 新しく使う Python | モジュールの読み込み、データクラス（`dataclass`） |
+| あわせて出てくる | 例外クラス（自分で作る例外）。`raise` は、第 1 章で名前だけ紹介しました |
 | ファイル | `lib/chapter06/statements.py`、`test/chapter06/` |
 | 前提 | [第 1 章](01-preparation-and-first-test.md) 〜 [第 5 章](05-control-flow-and-inventory.md) |
 

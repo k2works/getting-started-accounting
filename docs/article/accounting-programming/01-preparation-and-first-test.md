@@ -20,7 +20,7 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-01T00:00:00Z }
 | 項目 | 内容 |
 | :--- | :--- |
 | 会計の題材 | 貸借対照表の等式 |
-| 使う Python の機能 | 関数、型ヒント、`if`、例外 |
+| 新しく使う Python | pytest（`def test_…` と `assert`）。関数、型ヒント、`if`、例外は、読み方の紹介だけです（1.5 の表。詳しくは第 2・4・5・6 章） |
 | 完成形 | 純資産を求める関数など 3 つの関数と、そのテスト |
 | ファイル | 実装: `lib/chapter01/balance_sheet.py`、`lib/chapter01/plot.py`（図）／テスト: `test/chapter01/test_balance_sheet.py`、`test/chapter01/test_plot.py`（自分で書くときは、`practice/chapter01/` に、同じ名前で作ります） |
 | 前提 | なし。簿記とプログラミングの知識は要りません |

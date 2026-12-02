@@ -20,7 +20,8 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-01T00:00:00Z }
 | 項目 | 内容 |
 | :--- | :--- |
 | 会計の題材 | 棚卸資産の単価、棚卸減耗費、商品評価損、売上原価、配当と準備金 |
-| 新しく使う Python | `if`・`while`・`continue`、`min` と `max` |
+| 新しく使う Python | `if`（条件分岐）、`while`（繰り返し） |
+| あわせて出てくる | `continue`、`min` と `max`（組み込み関数）。`if` は、第 1 章で名前だけ紹介しました |
 | ファイル | `lib/chapter05/inventory.py`、`test/chapter05/` |
 | 前提 | [第 4 章](04-functions-and-adjustments.md) |
 
