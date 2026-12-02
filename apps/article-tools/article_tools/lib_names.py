@@ -6,6 +6,7 @@
 """
 
 import ast
+import importlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -32,3 +33,33 @@ def duplicated_names(lib_dir: Path) -> dict[str, list[str]]:
         for name in public_names(path):
             owners[name].append(f"{path.parent.name}/{path.name}")
     return {name: where for name, where in owners.items() if len(where) > 1}
+
+
+def conflicting_names(lib_dir: Path) -> dict[str, list[str]]:
+    """`import *` で持ち込まれる名前のうち、ファイルによって別のものを指しているもの。
+
+    `duplicated_names` は、定義した名前だけを調べる。`import *` は、`import` した名前
+    （`np`・`minimize` など）も持ち込むので、ここで、読み込んで確かめる。
+    同じものを指す名前（同じ関数を、2 つのファイルが `import` した場合）は、
+    衝突とみなさない。`__all__` があれば、その名前だけを調べる。
+    `lib_dir` の親が、`import` の探索先にあること。
+    """
+    owners: dict[str, list[tuple[str, object]]] = defaultdict(list)
+    for path in sorted(lib_dir.glob("chapter*/*.py")):
+        if path.name == "__init__.py":
+            continue
+        module = importlib.import_module(
+            f"{lib_dir.name}.{path.parent.name}.{path.stem}"
+        )
+        exported = getattr(module, "__all__", None)
+        names = exported if exported is not None else vars(module)
+        for name in names:
+            if not name.startswith("_"):
+                owners[name].append(
+                    (f"{path.parent.name}/{path.name}", getattr(module, name))
+                )
+    return {
+        name: [where for where, _ in items]
+        for name, items in owners.items()
+        if any(obj is not items[0][1] for _, obj in items)
+    }
