@@ -146,7 +146,7 @@ def taxable_income(
 
 ### 繰延税金
 
-税率を掛けて切り捨てる計算は、第 10 章の `tax_shield` を使います。マイナスの値をそのまま切り捨てると、`//` は小さい方（絶対値の大きい方）に丸めるので、**絶対値で計算してから、符号を戻します**。
+税率を掛けて切り捨てる計算は、第 10 章の `tax_shield` を使います。`tax_shield` は、マイナスの値でも 0 の方向に切り捨てます。`//` をそのまま使うと、マイナスの値は小さい方（絶対値の大きい方）に丸まるためです。
 
 ```text
 >>> 199 * 30 // 100, -199 * 30 // 100
@@ -184,8 +184,7 @@ def deferred_tax(temporary_difference: int, tax_rate_percent: int) -> int:
 
     1 円未満は、金額の小さい側に切り捨てる。
     """
-    amount = tax_shield(abs(temporary_difference), tax_rate_percent)
-    return amount if temporary_difference >= 0 else -amount
+    return tax_shield(temporary_difference, tax_rate_percent)
 ```
 
 <!-- replay: run -->

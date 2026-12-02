@@ -17,6 +17,8 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-01T00:00:00Z }
 
 図の読み方です。横軸は割引率、縦軸は正味現在価値です。曲線が 0 の線と交わる割引率（丸い点）が、**内部収益率**（IRR: Internal Rate of Return）です。タイトルに、図の範囲で見つかった数が出ます。
 
+記号の意味は、[この記事の読み方](how-to-read.md#symbols) で確認できます。
+
 | 項目 | 内容 |
 | :--- | :--- |
 | ファイナンスの題材 | 回収期間法、会計上の投資利益率法、収益性指数法、内部収益率法、フリー・キャッシュ・フロー、節税の効果 |
@@ -424,6 +426,21 @@ def test_節税額は費用に税率を掛けて1円未満を切り捨てる() -
     assert tax_shield(expense=99, tax_rate_percent=30) == 29
 
 
+def test_費用がマイナスでも切り捨ては0の方向にする() -> None:
+    assert tax_shield(expense=-99, tax_rate_percent=30) == -29
+    assert tax_shield(expense=-1, tax_rate_percent=30) == 0
+
+
+def test_売却損が1円でも手取りが売却価格を上回らない() -> None:
+    assert (
+        after_tax_sale_proceeds(price=999, book_value=1_000, tax_rate_percent=30) == 999
+    )
+
+
+def test_営業利益がマイナスで端数が出ても税金は0の方向に切り捨てる() -> None:
+    assert fcf_from_operating_profit(-1, 30, 0, 0, 0) == -1
+
+
 def test_帳簿価額より安く売ると損失の節税分だけ手取りが増える() -> None:
     assert (
         after_tax_sale_proceeds(price=600, book_value=1_000, tax_rate_percent=30) == 720
@@ -447,6 +464,8 @@ def test_範囲の外の税率の計算は受け付けない(rate: int) -> None:
 
 税金は「金額 × 税率」の 1 つの計算なので、`tax_shield` を 1 つ作り、FCF と売却の手取りの両方で使います。
 
+営業損失や売却損のようにマイナスの金額でも、1 円未満は 0 の方向に切り捨てます。`//` はマイナスの数を小さい方（絶対値の大きい方）に丸めるので、**絶対値で計算してから、符号を戻します**。たとえば売却損が 1 円のとき、`//` のままだと節税額が −1 円になり、手取りが売却価格を上回ってしまいます。
+
 <!-- replay: add practice/chapter10/appraisal.py -->
 ```python
 def working_capital(receivables: int, inventory: int, payables: int) -> int:
@@ -455,13 +474,14 @@ def working_capital(receivables: int, inventory: int, payables: int) -> int:
 
 
 def tax_shield(expense: int, tax_rate_percent: int) -> int:
-    """費用による節税額 = 費用 × 税率。1 円未満は切り捨てる。
+    """費用による節税額 = 費用 × 税率。1 円未満は 0 の方向に切り捨てる。
 
-    ほかに課税される利益が十分にあることが前提。
+    ほかに課税される利益が十分にあることが前提。費用がマイナスなら、節税額もマイナス。
     """
     if not 0 <= tax_rate_percent <= 100:
         raise ValueError("税率は 0 以上 100 以下のパーセントで指定する")
-    return expense * tax_rate_percent // 100
+    amount = abs(expense) * tax_rate_percent // 100
+    return amount if expense >= 0 else -amount
 
 
 def fcf_from_operating_profit(
@@ -489,7 +509,7 @@ def after_tax_sale_proceeds(price: int, book_value: int, tax_rate_percent: int) 
 
 <!-- replay: run -->
 ```text
-42 passed
+45 passed
 ```
 
 ここで作った FCF は、営業利益から組み立てたものです。第 11 章では、キャッシュ・フロー計算書から求める FCF を作り、2 つが一致しない理由を調べます。
@@ -503,7 +523,7 @@ uv run pytest test/chapter10
 ```
 
 ```text
-45 passed
+48 passed
 ```
 
 ### 予想の答え合わせ

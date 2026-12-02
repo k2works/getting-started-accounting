@@ -19,6 +19,8 @@ generated: { by: claude-code/claude-sonnet-5-5, at: 2026-12-01T00:00:00Z }
 
 ![証券市場線](images/ch18-security-market-line.png)
 
+記号の意味は、[この記事の読み方](how-to-read.md#symbols) で確認できます。
+
 | 項目 | 内容 |
 | :--- | :--- |
 | ファイナンスの題材 | 効率的フロンティア、無リスク資産、資本市場線、β、CAPM、証券市場線 |
