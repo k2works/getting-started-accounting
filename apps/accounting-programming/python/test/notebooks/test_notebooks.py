@@ -50,6 +50,14 @@ def test_ノートブックは実行結果を保存していない(path: Path) -
 
 
 @pytest.mark.parametrize("path", PATHS, ids=lambda p: p.stem)
+def test_起動の案内は読者の前提にある道具だけで書く(path: Path) -> None:
+    """読者が使うのは uv・pytest・JupyterLab だけ（Node.js は前提にない）。"""
+    first = _read(path).cells[0].source
+    assert "uv run jupyter lab --notebook-dir notebooks" in first
+    assert "npm" not in first
+
+
+@pytest.mark.parametrize("path", PATHS, ids=lambda p: p.stem)
 def test_最初のコードのセルは数字を書き換えるセル(path: Path) -> None:
     assert _code_cells(path)[0].metadata.get("tags") == ["parameters"]
 

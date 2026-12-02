@@ -9,8 +9,7 @@ HOW_TO_RUN = (
     "「スライダーで動かす」のつまみを動かすと、図が描き直されます。"
     "スライダーの初期値を変えるときは、「Parameters」のセルの数字を書き換えて、"
     "もう一度、上から順に実行します。\n\n"
-    "起動: リポジトリの最上位で `npm run notebook:accounting`、または、"
-    "アプリのディレクトリで "
+    "起動: アプリのディレクトリ（`apps/accounting-programming/python`）で "
     "`uv run jupyter lab --notebook-dir notebooks` を実行します。"
 )
 
