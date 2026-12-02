@@ -3,9 +3,12 @@ name: Article Docs CI
 # 記事をサイトとしてビルドして、記事のページのリンク切れ・見つからないアンカーを検出する。
 # ほかのドキュメント（docs/template など）の既存の警告では失敗させない。
 
+# main への push は、公開（mkdocs.yml）が、この検査の成功を待つために呼び出す。
+# ここで main の push を受けると、同じ検査が 2 回走る
 on:
+  workflow_call:
   push:
-    branches: [main, develop]
+    branches: [develop]
     paths:
       - "docs/article/**"
       - "mkdocs.yml"
